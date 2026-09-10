@@ -36,7 +36,7 @@ function App() {
   const [filter, setFilter] = useState<Filter>('Alle')
 
   const visibleProjects = useMemo(
-    () => (filter === 'Alle' ? projects : projects.filter((p) => p.category === filter)),
+    () => (filter === 'Alle' ? projects : projects.filter((p) => p.categories.includes(filter))),
     [filter],
   )
 
