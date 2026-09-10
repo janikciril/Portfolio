@@ -29,25 +29,33 @@ function Header() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-500 ease-in-out ${
+      className={`fixed top-0 z-50 w-full px-6 transition-all duration-500 ease-in-out md:px-10 ${
         scrolled
           ? 'border-b border-white/10 bg-black/70 py-3 backdrop-blur-md'
           : 'border-b border-transparent py-6'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 md:px-8">
+      {/* Aussen der Innenabstand, innen die Maxbreite - genau wie beim
+          Projektraster. Nur so liegen Logo und Projektkarten auf derselben
+          linken Kante. */}
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
         <a
           href="#"
           aria-label="Janik Honegger – zum Seitenanfang"
           className="font-display flex items-center text-2xl leading-none sm:text-3xl"
         >
+          {/* overflow-hidden klippt nicht nur seitlich, sondern auch oben und
+              unten an der Zeilenhoehe. Wegen leading-none ist die Box genau
+              1em hoch, die Unterlaengen von "gg" ragen aber darueber hinaus.
+              py-1 vergroessert die Klipp-Box, -my-1 nimmt die Hoehe fuer das
+              Layout wieder zurueck. */}
           <span>J</span>
           <span className={collapsing}>
-            <span className="overflow-hidden">anik&nbsp;</span>
+            <span className="-my-1 overflow-hidden py-1">anik&nbsp;</span>
           </span>
           <span>H</span>
           <span className={collapsing}>
-            <span className="overflow-hidden">onegger</span>
+            <span className="-my-1 overflow-hidden py-1">onegger</span>
           </span>
         </a>
 
