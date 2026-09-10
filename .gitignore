@@ -7,18 +7,79 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+
+# Build
 dist
 dist-ssr
+build
+coverage
+*.tsbuildinfo
+
+# Environment and secrets (never commit real values)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 *.local
+
+# Keys, certificates, and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.ppk
+credentials.json
+service-account*.json
+*-credentials.json
+secrets.json
+.secrets
+.secret
+auth.json
+.npmrc
+
+# Cloud / SaaS tokens
+.aws/
+.gcloud/
+.firebase/
+.vercel
+.netlify
+.sentryclirc
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Unkomprimierte Bild-Originale (nur lokal, nicht im Build)
+originals
+
+# Lizenzierte Schriften: Die Lizenz erlaubt keine Weiterverbreitung,
+# deshalb bleiben die Dateien lokal und werden erst beim Deployment ergaenzt.
+public/fonts/*
+!public/fonts/.gitkeep
+
+# OS / misc
+*.bak
+*.tmp
+.cache
+.turbo
+.eslintcache
