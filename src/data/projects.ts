@@ -11,9 +11,10 @@ export type Project = {
   context: string
   href: string
   still: string
-  // Mehrere Kategorien pro Projekt, weil sich die Filter ueberschneiden:
-  // "Studies" beschreibt die Entstehung an der FH, "People", "Corporate"
-  // und "Event" die Art der Arbeit. Eine Studienarbeit ist damit beides.
+  // Bewusst eine Liste, weil sich die Filter ueberschneiden: "Studies"
+  // beschreibt die Entstehung an der FH, "People", "Corporate" und "Event"
+  // die Art der Arbeit. Ein Projekt kann also spaeter beides sein, ohne dass
+  // sich am Datenmodell etwas aendern muss.
   categories: Category[]
   // Position im 12-Spalten-Raster und Bildhoehe. Bewusst als vollstaendige
   // Klassennamen, damit Tailwind sie beim Scannen des Codes findet.
@@ -29,7 +30,7 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     href: 'https://youtube.com',
     still: '/portfolio/still-1.jpg',
-    categories: ['Corporate', 'Studies'],
+    categories: ['Studies'],
     placement: 'md:col-span-7 md:col-start-1',
     height: 'h-[38vh] md:h-[56vh]',
   },
@@ -47,7 +48,7 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     href: 'https://youtube.com',
     still: '/portfolio/still-3.jpg',
-    categories: ['People', 'Studies'],
+    categories: ['Studies'],
     placement: 'md:col-span-6 md:col-start-3',
     height: 'h-[36vh] md:h-[46vh]',
   },
