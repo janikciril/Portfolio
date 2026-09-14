@@ -45,7 +45,7 @@ function PortfolioFilter({ active, onChange }: Props) {
               // py-3 ergibt auf Mobile 44px Hoehe und damit eine Tap-Flaeche,
               // die den Richtwerten entspricht; ab sm wieder die kompakte Form.
               className={`rounded-none px-3 py-3 text-sm whitespace-nowrap transition-colors duration-300 sm:px-4 sm:py-1.5 ${
-                isActive ? 'bg-red-600 text-white' : 'bg-white text-black hover:bg-white/70'
+                isActive ? 'bg-accent text-ink' : 'bg-ink text-canvas hover:bg-ink/70'
               }`}
             >
               {filter}

@@ -2,6 +2,13 @@
 @import '@fontsource-variable/inter';
 
 @theme {
+  /* Die zwei Grundfarben der Seite. Als Tokens statt als feste Werte in den
+     Komponenten, damit daraus bg-canvas, text-ink, border-ink/10 usw.
+     entstehen und ein Farbwechsel nur hier passiert. */
+  --color-canvas: #414832;
+  --color-ink: #f2f0eb;
+  --color-accent: #da321c;
+
   /* Grundschrift der ganzen Seite. Tailwind leitet die Basis-Schrift ueber
      --font-sans her, damit sieht die Seite auf jedem System gleich aus. */
   --font-sans: 'Inter Variable', system-ui, sans-serif;
@@ -24,8 +31,8 @@ body,
 
 body {
   margin: 0;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

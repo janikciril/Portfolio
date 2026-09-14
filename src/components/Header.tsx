@@ -54,7 +54,7 @@ function Header() {
       <header
         className={`fixed top-0 z-50 w-full px-6 transition-all duration-500 ease-in-out md:px-10 ${
           scrolled
-            ? 'border-b border-white/10 bg-black/70 py-3 backdrop-blur-md'
+            ? 'border-b border-ink/10 bg-canvas/70 py-3 backdrop-blur-md'
             : 'border-b border-transparent py-6'
         }`}
       >
@@ -82,12 +82,12 @@ function Header() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-5 text-sm text-white/60 sm:gap-8 md:flex">
+          <nav className="hidden items-center gap-5 text-sm text-ink/60 sm:gap-8 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="transition-colors duration-300 hover:text-white"
+                className="transition-colors duration-300 hover:text-ink"
               >
                 {link.label}
               </a>
@@ -106,12 +106,12 @@ function Header() {
             className="relative -mr-2 flex h-11 w-11 items-center justify-center md:hidden"
           >
             <span
-              className={`absolute h-0.5 w-6 rounded-full bg-white transition-transform duration-300 ease-in-out ${
+              className={`absolute h-0.5 w-6 rounded-full bg-ink transition-transform duration-300 ease-in-out ${
                 menuOpen ? 'rotate-45' : '-translate-y-1'
               }`}
             />
             <span
-              className={`absolute h-0.5 w-6 rounded-full bg-white transition-transform duration-300 ease-in-out ${
+              className={`absolute h-0.5 w-6 rounded-full bg-ink transition-transform duration-300 ease-in-out ${
                 menuOpen ? '-rotate-45' : 'translate-y-1'
               }`}
             />
@@ -131,14 +131,14 @@ function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 bg-black/95 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 bg-canvas/95 backdrop-blur-md md:hidden"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-display text-3xl text-white/70 transition-colors duration-300 hover:text-white"
+                className="font-display text-3xl text-ink/70 transition-colors duration-300 hover:text-ink"
               >
                 {link.label}
               </a>
