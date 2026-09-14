@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     title: 'Facetten der Freiheit',
     context: STUDY_CONTEXT,
-    href: 'https://youtube.com',
+    href: 'https://youtu.be/KvPnbe4dOZQ',
     still: '/portfolio/still-2.jpg',
     categories: ['Studies'],
     placement: 'md:col-span-4 md:col-start-9 md:mt-32',
@@ -46,7 +46,7 @@ export const projects: Project[] = [
   {
     title: 'Beyond Limits',
     context: STUDY_CONTEXT,
-    href: 'https://youtube.com',
+    href: 'https://youtu.be/8NTOVYhRVQQ',
     still: '/portfolio/still-3.jpg',
     categories: ['Studies'],
     placement: 'md:col-span-6 md:col-start-3',
