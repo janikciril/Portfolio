@@ -89,7 +89,7 @@ function App() {
             key={filter}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-y-20 md:grid-cols-12 md:gap-y-24"
+            className="grid w-full grid-cols-1 gap-y-20 md:grid-cols-12 md:gap-y-24"
           >
             {visibleProjects.map((project) => (
               <ProjectCard key={project.title} project={project} />

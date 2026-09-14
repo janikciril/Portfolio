@@ -58,10 +58,11 @@ function Header() {
             : 'border-b border-transparent py-6'
         }`}
       >
-        {/* Aussen der Innenabstand, innen die Maxbreite - genau wie beim
-            Projektraster. Nur so liegen Logo und Projektkarten auf derselben
-            linken Kante. */}
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
+        {/* Bewusst ohne Maxbreite: Logo und Navigation gehen bis an den Rand,
+            nur der Innenabstand des Headers haelt sie davon weg. Das
+            Projektraster nutzt denselben Innenabstand, damit Logo und
+            Projektkarten auf derselben linken Kante liegen. */}
+        <div className="flex w-full items-center justify-between">
           <a
             href="#"
             aria-label="Janik Honegger – zum Seitenanfang"
