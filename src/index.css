@@ -10,7 +10,7 @@
   /* Die zwei Grundfarben der Seite. Als Tokens statt als feste Werte in den
      Komponenten, damit daraus bg-canvas, text-ink, border-ink/10 usw.
      entstehen und ein Farbwechsel nur hier passiert. */
-  --color-canvas: #414832;
+  --color-canvas: #061319;
   --color-ink: #f2f0eb;
   --color-accent: #da321c;
 

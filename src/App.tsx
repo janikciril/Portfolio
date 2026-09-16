@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
+import DitherBackground from './components/DitherBackground'
 import Header from './components/Header'
 import PortfolioFilter from './components/PortfolioFilter'
 import ProjectCard from './components/ProjectCard'
@@ -37,11 +38,23 @@ function App() {
 
       {/* dvh statt vh: Auf iOS meint vh die Hoehe ohne eingeblendete
           Adressleiste, wodurch die Sektion beim Scrollen springt. */}
-      <section className="relative flex h-dvh items-center justify-center">
+      <section className="relative z-10 flex h-dvh items-center justify-center">
+        {/* Der Dither sitzt nur in diesem Kasten, nicht auf der ganzen Seite.
+            Quer hinter dem Satz: breiter als hoch, in der Mitte der Hero.
+            overflow-hidden schneidet die Formen an seinem Rand ab. */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[min(70vh,24rem)] w-[min(92vw,54rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+          aria-hidden="true"
+        >
+          <DitherBackground />
+        </div>
+
         {/* Fluide Groesse statt der ueblichen Stufen: whitespace-pre verbietet
             einen Umbruch, die Zeile muss auf schmalen Displays also selbst
-            mitschrumpfen, damit sie nicht seitlich aus dem Viewport laeuft. */}
-        <h1 className="font-hero text-[clamp(2.25rem,11vw,5rem)] font-normal whitespace-pre">
+            mitschrumpfen, damit sie nicht seitlich aus dem Viewport laeuft.
+            Der Satz liegt ueber dem Kasten; der Schatten haelt ihn lesbar,
+            wenn eine helle Form dahinter durchlaeuft. */}
+        <h1 className="relative font-hero text-[clamp(2.25rem,11vw,5rem)] font-normal whitespace-pre [text-shadow:0_0_28px_var(--color-canvas)]">
           {heroChars.map((char, index) => (
             <span
               key={`${char}-${index}`}
@@ -83,7 +96,7 @@ function App() {
         </div>
       </section>
 
-      <section id="portfolio" className="min-h-screen px-6 pt-24 pb-40 md:px-10">
+      <section id="portfolio" className="relative z-10 min-h-screen px-6 pt-24 pb-40 md:px-10">
         {/* Der Wechsel haengt am Filternamen: Die alte Auswahl blendet komplett
             aus, danach die neue ein. Das vermeidet die Sprünge, die entstehen,
             wenn einzelne Karten aus dem versetzten Raster herausfallen. */}
