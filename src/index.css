@@ -1,5 +1,10 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+
+/* Nur der normale Latin-Schnitt: Libre Baskerville wird ausschliesslich im Hero
+   gebraucht, und der steht in regulaerer Staerke. Browser laden die Datei
+   ausserdem nur dann, wenn Baskerville lokal fehlt, weil es in --font-hero
+   davor steht. */
+@import '@fontsource/libre-baskerville/latin-400.css';
 
 @theme {
   /* Die zwei Grundfarben der Seite. Als Tokens statt als feste Werte in den
@@ -9,14 +14,16 @@
   --color-ink: #f2f0eb;
   --color-accent: #da321c;
 
-  /* Grundschrift der ganzen Seite. Tailwind leitet die Basis-Schrift ueber
-     --font-sans her, damit sieht die Seite auf jedem System gleich aus. */
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  /* Grundschrift der ganzen Seite: Navigation, Logo, Projekttitel, Fliesstext.
+     Tailwind leitet die Basis-Schrift ueber --font-sans her. Helvetica Neue
+     liegt nur auf Apple-Systemen, darum die uebliche Grotesk-Kette dahinter. */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  /* Auszeichnungsschrift fuer Logo, Hero und Projekttitel. Vorlaeufig
-     ebenfalls Inter. Sobald eine lizenzierte Display-Schrift vorliegt,
-     genuegt hier ein @font-face plus deren Name am Anfang dieser Liste. */
-  --font-display: 'Inter Variable', system-ui, sans-serif;
+  /* Nur fuer den Hero-Satz. Baskerville liegt ebenfalls nur auf Apple-Systemen,
+     Libre Baskerville springt als mitgelieferter Webfont ueberall sonst ein.
+     Sobald eine lizenzierte Datei vorliegt, genuegt hier ein @font-face plus
+     deren Name am Anfang dieser Liste. */
+  --font-hero: Baskerville, 'Libre Baskerville', serif;
 }
 
 html {

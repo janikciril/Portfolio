@@ -66,7 +66,7 @@ function Header() {
           <a
             href="#"
             aria-label="Janik Honegger – zum Seitenanfang"
-            className="font-display flex items-center text-2xl leading-none sm:text-3xl"
+            className="flex items-center text-2xl leading-none sm:text-3xl"
           >
             {/* overflow-hidden klippt nicht nur seitlich, sondern auch oben und
                 unten an der Zeilenhoehe. Wegen leading-none ist die Box genau
@@ -139,7 +139,7 @@ function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-display text-3xl text-ink/70 transition-colors duration-300 hover:text-ink"
+                className="text-3xl text-ink/70 transition-colors duration-300 hover:text-ink"
               >
                 {link.label}
               </a>

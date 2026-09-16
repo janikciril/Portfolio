@@ -46,7 +46,7 @@ function ProjectCard({ project }: Props) {
         </motion.div>
       </div>
 
-      <p className="font-display mt-4 text-base text-ink/50 transition-colors duration-300 group-hover:text-ink md:text-lg">
+      <p className="mt-4 text-base text-ink/50 transition-colors duration-300 group-hover:text-ink md:text-lg">
         {project.title}
       </p>
       <p className="mt-1 text-xs text-ink/30 md:text-sm">{project.context}</p>

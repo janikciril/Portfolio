@@ -38,7 +38,7 @@ function App() {
       {/* dvh statt vh: Auf iOS meint vh die Hoehe ohne eingeblendete
           Adressleiste, wodurch die Sektion beim Scrollen springt. */}
       <section className="relative flex h-dvh items-center justify-center">
-        <h1 className="font-display text-4xl whitespace-pre md:text-5xl">
+        <h1 className="font-hero text-4xl whitespace-pre md:text-5xl">
           {heroChars.map((char, index) => (
             <span
               key={`${char}-${index}`}
