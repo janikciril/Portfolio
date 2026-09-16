@@ -38,7 +38,10 @@ function App() {
       {/* dvh statt vh: Auf iOS meint vh die Hoehe ohne eingeblendete
           Adressleiste, wodurch die Sektion beim Scrollen springt. */}
       <section className="relative flex h-dvh items-center justify-center">
-        <h1 className="font-hero text-4xl whitespace-pre md:text-5xl">
+        {/* Fluide Groesse statt der ueblichen Stufen: whitespace-pre verbietet
+            einen Umbruch, die Zeile muss auf schmalen Displays also selbst
+            mitschrumpfen, damit sie nicht seitlich aus dem Viewport laeuft. */}
+        <h1 className="font-hero text-[clamp(2.25rem,11vw,5rem)] font-normal whitespace-pre">
           {heroChars.map((char, index) => (
             <span
               key={`${char}-${index}`}
