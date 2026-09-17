@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'motion/react'
+import { motion } from 'motion/react'
 
 import type { Project } from '../data/projects'
 
@@ -8,48 +7,44 @@ type Props = {
 }
 
 function ProjectCard({ project }: Props) {
-  const frame = useRef<HTMLDivElement>(null)
-
-  // 0 = Bild betritt den Viewport von unten, 1 = es verlaesst ihn nach oben.
-  const { scrollYProgress } = useScroll({
-    target: frame,
-    offset: ['start end', 'end start'],
-  })
-
-  const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
-
   return (
     <motion.a
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group block ${project.placement}`}
-      initial={{ opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className="group relative block focus-visible:outline-none"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      exit={{ opacity: 0, y: -24 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
     >
-      <div
-        ref={frame}
-        className={`relative overflow-hidden rounded-lg bg-ink/5 ${project.height}`}
-      >
-        {/* Das Bild ist hoeher als sein Rahmen, damit die Parallax-Verschiebung
-            oben und unten niemals eine Luecke freilegt. */}
-        <motion.div style={{ y }} className="absolute inset-x-0 top-[-15%] h-[130%]">
-          <img
-            src={project.still}
-            alt={project.title}
-            loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-          />
-        </motion.div>
-      </div>
+      {/* Jede Karte ist 16:9, unabhaengig vom Original. object-cover schneidet
+          das Still mittig zu, damit die Flaeche vollstaendig gefuellt ist. */}
+      <div className="relative aspect-video overflow-hidden bg-ink/5">
+        <img
+          src={project.still}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
 
-      {/* Durchgehend in voller Helligkeit: Der Titel gehoert zum Projekt und
-          nicht zum Hover. Auf die Karte reagiert allein das Bild. */}
-      <p className="mt-4 text-base text-ink md:text-lg">{project.title}</p>
-      <p className="mt-1 text-xs text-ink/30 md:text-sm">{project.context}</p>
+        {/* Titel und Beschreibung liegen im Bild und bleiben unsichtbar, bis
+            die Karte den Zeiger oder den Fokus bekommt. Die Abdunklung und
+            der Text kommen gemeinsam, der Text steigt zusaetzlich in die
+            Mitte. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
+          <div className="absolute inset-0 bg-black/20" />
+          <div className="relative w-full translate-y-[30%] px-2.5 text-center transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0">
+            <h2 className="text-[13px] font-normal leading-[1.25] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+              {project.title}
+            </h2>
+            <p className="mt-1 text-[13px] font-normal leading-[1.6] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+              {project.context}
+            </p>
+          </div>
+        </div>
+      </div>
     </motion.a>
   )
 }

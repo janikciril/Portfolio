@@ -20,30 +20,31 @@ function Work() {
 
   return (
     <>
-      {/* pt haelt das Raster unter dem festen Header, pb ueber der Filterleiste,
-          die am unteren Rand liegt. */}
-      <main className="relative z-10 min-h-dvh px-6 pt-32 pb-40 md:px-10">
+      {/* Der Abstand richtet das Raster unter dem festen Header aus und haelt
+          die letzte Reihe ueber der Filterleiste. Die Seitenraender folgen dem
+          Header, damit Logo und Karten auf derselben Kante liegen; zwischen
+          den Karten bleiben 20px. */}
+      <main className="relative z-10 min-h-dvh px-6 pt-24 pb-40 md:px-10">
         {/* Die Seite braucht eine Ueberschrift, ihr Titel steht aber schon im
             Header und in der Navigation. Sichtbar waere er doppelt, fuer
             Screenreader und die Gliederung des Dokuments fehlt er ohne. */}
         <h1 className="sr-only">Arbeiten</h1>
 
         {/* Der Wechsel haengt am Filternamen: Die alte Auswahl blendet komplett
-            aus, danach die neue ein. Das vermeidet die Sprünge, die entstehen,
-            wenn einzelne Karten aus dem versetzten Raster herausfallen. */}
+            aus, danach die neue ein. */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="grid w-full grid-cols-1 gap-y-20 md:grid-cols-12 md:gap-y-24"
+            className="grid w-full grid-cols-1 gap-5 md:grid-cols-2"
           >
             {visibleProjects.map((project) => (
               <ProjectCard key={project.title} project={project} />
             ))}
 
             {visibleProjects.length === 0 && (
-              <p className="text-sm text-ink/40 md:col-span-12">
+              <p className="text-sm text-ink/40 md:col-span-2">
                 In dieser Kategorie gibt es noch keine Projekte.
               </p>
             )}

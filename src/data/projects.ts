@@ -16,10 +16,6 @@ export type Project = {
   // die Art der Arbeit. Ein Projekt kann also spaeter beides sein, ohne dass
   // sich am Datenmodell etwas aendern muss.
   categories: Category[]
-  // Position im 12-Spalten-Raster und Bildhoehe. Bewusst als vollstaendige
-  // Klassennamen, damit Tailwind sie beim Scannen des Codes findet.
-  placement: string
-  height: string
 }
 
 const STUDY_CONTEXT = 'Multimedia Production, FH Graubünden'
@@ -31,8 +27,6 @@ export const projects: Project[] = [
     href: 'https://youtube.com',
     still: '/portfolio/still-1.jpg',
     categories: ['Studies'],
-    placement: 'md:col-span-7 md:col-start-1',
-    height: 'h-[38vh] md:h-[56vh]',
   },
   {
     title: 'Facetten der Freiheit',
@@ -40,8 +34,6 @@ export const projects: Project[] = [
     href: 'https://youtu.be/KvPnbe4dOZQ',
     still: '/portfolio/still-2.jpg',
     categories: ['Studies'],
-    placement: 'md:col-span-4 md:col-start-9 md:mt-32',
-    height: 'h-[34vh] md:h-[40vh]',
   },
   {
     title: 'Beyond Limits',
@@ -49,7 +41,5 @@ export const projects: Project[] = [
     href: 'https://youtu.be/8NTOVYhRVQQ',
     still: '/portfolio/still-3.jpg',
     categories: ['Studies'],
-    placement: 'md:col-span-6 md:col-start-3',
-    height: 'h-[36vh] md:h-[46vh]',
   },
 ]
