@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { Link, useLocation } from 'react-router-dom'
 
+// Die Abschnitte der Startseite tragen deren Pfad vor dem Anker, damit die
+// Links auch von einer Unterseite aus zum Ziel fuehren und nicht nur dort
+// funktionieren, wo der Abschnitt zufaellig im selben Dokument liegt.
 const navLinks = [
-  { label: 'Kompetenzen', href: '#kompetenzen' },
-  { label: 'Arbeiten', href: '#portfolio' },
-  { label: 'Kontakt', href: '#kontakt' },
+  { label: 'Kompetenzen', to: '/#kompetenzen' },
+  { label: 'Arbeiten', to: '/#portfolio' },
+  { label: 'Kontakt', to: '/kontakt' },
 ]
 
 const SCROLL_THRESHOLD = 50
@@ -12,6 +16,7 @@ const SCROLL_THRESHOLD = 50
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD)
@@ -63,8 +68,8 @@ function Header() {
             Projektraster nutzt denselben Innenabstand, damit Logo und
             Projektkarten auf derselben linken Kante liegen. */}
         <div className="flex w-full items-center justify-between">
-          <a
-            href="#"
+          <Link
+            to="/"
             aria-label="Janik Honegger – zum Seitenanfang"
             className="flex items-center text-2xl leading-none sm:text-3xl"
           >
@@ -81,17 +86,23 @@ function Header() {
             <span className={collapsing}>
               <span className="-my-1 overflow-hidden py-1">onegger</span>
             </span>
-          </a>
+          </Link>
 
+          {/* Die Seite, auf der man steht, steht in voller Farbe. Verglichen
+              wird nur der Pfad: Die Anker der Startseite sind Ziele auf ihr und
+              keine eigenen Seiten. */}
           <nav className="hidden items-center gap-5 text-sm text-ink/60 sm:gap-8 md:flex">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="transition-colors duration-300 hover:text-ink"
+              <Link
+                key={link.to}
+                to={link.to}
+                aria-current={link.to === pathname ? 'page' : undefined}
+                className={`transition-colors duration-300 hover:text-ink ${
+                  link.to === pathname ? 'text-ink' : ''
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -135,14 +146,17 @@ function Header() {
             className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 bg-canvas/95 backdrop-blur-md md:hidden"
           >
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.to}
+                to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className="text-3xl text-ink/70 transition-colors duration-300 hover:text-ink"
+                aria-current={link.to === pathname ? 'page' : undefined}
+                className={`text-3xl transition-colors duration-300 hover:text-ink ${
+                  link.to === pathname ? 'text-ink' : 'text-ink/70'
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </motion.div>
         )}
