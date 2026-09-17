@@ -4,11 +4,13 @@ import { AnimatePresence, motion } from 'motion/react'
 import PortfolioFilter from '../components/PortfolioFilter'
 import ProjectCard from '../components/ProjectCard'
 import useDocumentTitle from '../hooks/useDocumentTitle'
+import useLightTheme from '../hooks/useLightTheme'
 import { projects, type Filter } from '../data/projects'
 
 function Work() {
   const [filter, setFilter] = useState<Filter>('Alle')
 
+  useLightTheme()
   useDocumentTitle('Arbeiten – Janik Honegger')
 
   const visibleProjects = useMemo(

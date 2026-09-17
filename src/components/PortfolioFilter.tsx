@@ -35,8 +35,14 @@ function PortfolioFilter({ active, onChange }: Props) {
               aria-pressed={isActive}
               // py-3 ergibt auf Mobile 44px Hoehe und damit eine Tap-Flaeche,
               // die den Richtwerten entspricht; ab sm wieder die kompakte Form.
-              className={`rounded-none px-3 py-3 text-sm whitespace-nowrap transition-colors duration-300 sm:px-4 sm:py-1.5 ${
-                isActive ? 'bg-accent text-ink' : 'bg-ink text-canvas hover:bg-ink/70'
+              //
+              // Beide Zustaende sind gefuellte Flaechen und tragen die
+              // Seitenfarbe als Schrift, also ausgestanzt. Nur die Fuellung
+              // unterscheidet sie. Der aktive Knopf stand vorher auf text-ink,
+              // was auf dem Rot bei 14px nur 4,01:1 ergab; ausgestanzt sind es
+              // 4,72:1 und damit ueber der Anforderung.
+              className={`rounded-none px-3 py-3 text-sm whitespace-nowrap text-canvas transition-colors duration-300 sm:px-4 sm:py-1.5 ${
+                isActive ? 'bg-accent' : 'bg-ink hover:bg-ink/70'
               }`}
             >
               {filter}

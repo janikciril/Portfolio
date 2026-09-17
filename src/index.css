@@ -26,12 +26,12 @@
   --font-hero: Baskerville, 'Libre Baskerville', serif;
 }
 
-/* Die Kontaktseite dreht die beiden Grundfarben um. Weil jede Komponente ihre
+/* Die Unterseiten drehen die beiden Grundfarben um. Weil jede Komponente ihre
    Farben aus diesen Tokens zieht und nicht aus festen Werten, genuegt dafuer
-   diese Umdefinition: Header, Navigation, Menue-Overlay und Text folgen von
-   selbst. Bewusst ausserhalb von @theme, denn Tailwind legt die Tokens dort in
-   einen Layer, und Regeln ohne Layer gewinnen dagegen unabhaengig von der
-   Spezifitaet.
+   diese Umdefinition: Header, Navigation, Menue-Overlay, Filterleiste und Text
+   folgen von selbst. Bewusst ausserhalb von @theme, denn Tailwind legt die
+   Tokens dort in einen Layer, und Regeln ohne Layer gewinnen dagegen
+   unabhaengig von der Spezifitaet.
 
    Nicht ganz Schwarz auf Weiss: Reines #000 auf #fff flimmert auf Displays mit
    hohem Kontrast, ein sehr dunkles Grau liest sich ruhiger und bleibt mit rund
