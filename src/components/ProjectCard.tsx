@@ -46,9 +46,9 @@ function ProjectCard({ project }: Props) {
         </motion.div>
       </div>
 
-      <p className="mt-4 text-base text-ink/50 transition-colors duration-300 group-hover:text-ink md:text-lg">
-        {project.title}
-      </p>
+      {/* Durchgehend in voller Helligkeit: Der Titel gehoert zum Projekt und
+          nicht zum Hover. Auf die Karte reagiert allein das Bild. */}
+      <p className="mt-4 text-base text-ink md:text-lg">{project.title}</p>
       <p className="mt-1 text-xs text-ink/30 md:text-sm">{project.context}</p>
     </motion.a>
   )
