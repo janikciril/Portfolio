@@ -7,7 +7,7 @@ import PortfolioFilter from './components/PortfolioFilter'
 import ProjectCard from './components/ProjectCard'
 import { projects, type Filter } from './data/projects'
 
-const heroChars = Array.from('I make videos.')
+const heroChars = Array.from('I make stuff.')
 
 const LETTER_DELAY = 80
 const REVEAL_DURATION = 1000
