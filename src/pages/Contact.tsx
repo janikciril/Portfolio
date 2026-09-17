@@ -1,4 +1,5 @@
-import { useLayoutEffect } from 'react'
+import useDocumentTitle from '../hooks/useDocumentTitle'
+import useLightTheme from '../hooks/useLightTheme'
 
 /**
  * Die Kontaktdaten. Als Liste statt als fester Markup-Block, damit eine weitere
@@ -18,29 +19,8 @@ const PROFILES = [
 ]
 
 function Contact() {
-  // useLayoutEffect und nicht useEffect: Der Wechsel von der Startseite ist
-  // ein Klick ohne Neuladen, und ein useEffect liefe erst nach dem Zeichnen.
-  // Die Seite wuerde also fuer einen Frame dunkel aufblitzen, bevor sie weiss
-  // wird. Das Attribut sitzt auf <html>, weil die Hintergrundfarbe von body
-  // kommt und der Header fest im Viewport ausserhalb dieser Seite liegt --
-  // beide erreicht nur eine Umdefinition ganz oben.
-  useLayoutEffect(() => {
-    const root = document.documentElement
-    root.dataset.theme = 'light'
-
-    return () => {
-      delete root.dataset.theme
-    }
-  }, [])
-
-  useLayoutEffect(() => {
-    const previous = document.title
-    document.title = 'Kontakt – Janik Honegger'
-
-    return () => {
-      document.title = previous
-    }
-  }, [])
+  useLightTheme()
+  useDocumentTitle('Kontakt – Janik Honegger')
 
   return (
     // pt in vh statt einer festen Zahl: Der Block soll auf jeder Hoehe im

@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
 
-// Kompetenzen zeigt noch auf einen Anker der Startseite, den es dort nicht
-// gibt. Der Pfad steht dem Anker voran, damit ein solcher Link auch von einer
-// Unterseite aus zum Ziel fuehrt und nicht nur dort, wo der Abschnitt zufaellig
-// im selben Dokument liegt.
+// Jeder Punkt ist eine eigene Seite. Die Reihenfolge ist die der Navigation.
 const navLinks = [
-  { label: 'Kompetenzen', to: '/#kompetenzen' },
+  { label: 'Kompetenzen', to: '/kompetenzen' },
   { label: 'Arbeiten', to: '/arbeiten' },
   { label: 'Kontakt', to: '/kontakt' },
 ]

@@ -4,23 +4,25 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
+import Skills from './pages/Skills'
 import Work from './pages/Work'
 
 /**
- * Springt zu dem Abschnitt, auf den die Adresse zeigt.
+ * Setzt bei jedem Seitenwechsel die Scrollposition.
  *
- * Der Browser macht das von selbst, solange ein Anker im gleichen Dokument
- * liegt. Ein Klick auf "Arbeiten" von der Kontaktseite aus wechselt aber die
- * Route, und der Abschnitt entsteht erst mit dem Rendern der Startseite --
- * zu dem Zeitpunkt hat der Browser den Sprung schon aufgegeben.
+ * Ein Wechsel tauscht nur den Inhalt aus und laesst den Scrollstand stehen. Wer
+ * unten in den Arbeiten steht und auf "Kontakt" klickt, landet sonst mitten in
+ * der neuen Seite.
+ *
+ * Ein Anker in der Adresse wird beruecksichtigt, auch wenn kein Link der Seite
+ * mehr einen setzt: Ein Aufruf von aussen kann es, und dann versagt der
+ * Browser, weil das Ziel erst mit dem Rendern der Route entsteht.
  */
 function ScrollToHash() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
     if (!hash) {
-      // Ohne Anker faengt jede Seite oben an. Ohne das behielte ein Wechsel
-      // den Scrollstand der vorherigen Seite.
       window.scrollTo(0, 0)
       return
     }
@@ -39,6 +41,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/kompetenzen" element={<Skills />} />
         <Route path="/arbeiten" element={<Work />} />
         <Route path="/kontakt" element={<Contact />} />
       </Routes>
