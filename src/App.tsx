@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
+import Work from './pages/Work'
 
 /**
  * Springt zu dem Abschnitt, auf den die Adresse zeigt.
@@ -38,6 +39,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/arbeiten" element={<Work />} />
         <Route path="/kontakt" element={<Contact />} />
       </Routes>
     </>

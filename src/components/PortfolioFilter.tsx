@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 
 import { filters, type Filter } from '../data/projects'
@@ -9,25 +8,17 @@ type Props = {
 }
 
 function PortfolioFilter({ active, onChange }: Props) {
-  // Erst hinter der Hero einblenden, sonst liegt die Leiste auf dem Scroll-Pfeil.
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6)
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   return (
     // Volle Breite statt zentriert per translate: Die Leiste ist zusammen
     // 447px breit und ragte damit auf jedem Handy links und rechts aus dem
     // Bild. So darf sie stattdessen in eine zweite Zeile umbrechen.
-    <div className={`fixed bottom-0 left-0 z-50 w-full ${visible ? '' : 'pointer-events-none'}`}>
+    <div className="fixed bottom-0 left-0 z-50 w-full">
+      {/* Sofort da, nur einmal eingeblendet. Die Leiste hing frueher am
+          Scrollstand, weil sie sonst auf dem Pfeil der Hero lag; die steht
+          inzwischen auf einer eigenen Seite. */}
       <motion.div
-        animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 24 }}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
         // pb haelt den Abstand von 2rem und legt auf iPhones die Hoehe des
         // Home-Indikators oben drauf, damit die Leiste nicht darunter liegt.
