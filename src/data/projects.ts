@@ -1,4 +1,4 @@
-export const categories = ['People', 'Corporate', 'Event', 'Studies'] as const
+export const categories = ['Video', 'Grafik'] as const
 
 export type Category = (typeof categories)[number]
 
@@ -11,10 +11,8 @@ export type Project = {
   context: string
   href: string
   still: string
-  // Bewusst eine Liste, weil sich die Filter ueberschneiden: "Studies"
-  // beschreibt die Entstehung an der FH, "People", "Corporate" und "Event"
-  // die Art der Arbeit. Ein Projekt kann also spaeter beides sein, ohne dass
-  // sich am Datenmodell etwas aendern muss.
+  // Bewusst eine Liste: Motion Graphics oder Titeldesign koennen spaeter
+  // beiden Filtern angehoeren, ohne dass sich am Datenmodell etwas aendert.
   categories: Category[]
 }
 
@@ -26,20 +24,20 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     href: 'https://youtube.com',
     still: '/portfolio/still-1.jpg',
-    categories: ['Studies'],
+    categories: ['Video'],
   },
   {
     title: 'Facetten der Freiheit',
     context: STUDY_CONTEXT,
     href: 'https://youtu.be/KvPnbe4dOZQ',
     still: '/portfolio/still-2.jpg',
-    categories: ['Studies'],
+    categories: ['Video'],
   },
   {
     title: 'Beyond Limits',
     context: STUDY_CONTEXT,
     href: 'https://youtu.be/8NTOVYhRVQQ',
     still: '/portfolio/still-3.jpg',
-    categories: ['Studies'],
+    categories: ['Video'],
   },
 ]

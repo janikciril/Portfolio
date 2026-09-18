@@ -9,9 +9,9 @@ type Props = {
 
 function PortfolioFilter({ active, onChange }: Props) {
   return (
-    // Volle Breite statt zentriert per translate: Die Leiste ist zusammen
-    // 447px breit und ragte damit auf jedem Handy links und rechts aus dem
-    // Bild. So darf sie stattdessen in eine zweite Zeile umbrechen.
+    // Volle Breite statt zentriert per translate: Auf schmalen Displays darf
+    // die Leiste in eine zweite Zeile umbrechen, statt seitlich aus dem Bild
+    // zu ragen.
     <div className="fixed bottom-0 left-0 z-50 w-full">
       {/* Sofort da, nur einmal eingeblendet. Die Leiste hing frueher am
           Scrollstand, weil sie sonst auf dem Pfeil der Hero lag; die steht
