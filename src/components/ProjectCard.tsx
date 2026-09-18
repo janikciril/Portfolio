@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 
 import type { Project } from '../data/projects'
@@ -6,12 +7,12 @@ type Props = {
   project: Project
 }
 
+const MotionLink = motion.create(Link)
+
 function ProjectCard({ project }: Props) {
   return (
-    <motion.a
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <MotionLink
+      to={`/arbeiten/${project.slug}`}
       className="group relative block focus-visible:outline-none"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
@@ -29,7 +30,7 @@ function ProjectCard({ project }: Props) {
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        {/* Titel und Beschreibung liegen im Bild und bleiben unsichtbar, bis
+        {/* Titel und Kontext liegen im Bild und bleiben unsichtbar, bis
             die Karte den Zeiger oder den Fokus bekommt. Die Abdunklung und
             der Text kommen gemeinsam, der Text steigt zusaetzlich in die
             Mitte. */}
@@ -45,7 +46,7 @@ function ProjectCard({ project }: Props) {
           </div>
         </div>
       </div>
-    </motion.a>
+    </MotionLink>
   )
 }
 

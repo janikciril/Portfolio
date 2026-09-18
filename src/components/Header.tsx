@@ -11,6 +11,10 @@ const navLinks = [
 
 const SCROLL_THRESHOLD = 50
 
+function isCurrentPath(to: string, pathname: string) {
+  return pathname === to || pathname.startsWith(`${to}/`)
+}
+
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -86,22 +90,26 @@ function Header() {
             </span>
           </Link>
 
-          {/* Die Seite, auf der man steht, steht in voller Farbe. Verglichen
-              wird nur der Pfad: Die Anker der Startseite sind Ziele auf ihr und
-              keine eigenen Seiten. */}
+          {/* Die Seite, auf der man steht, steht in voller Farbe. Projektseiten
+              unter /arbeiten zaehlen zur selben Rubrik, deshalb reicht der
+              Praefix. */}
           <nav className="hidden items-center gap-5 text-sm text-ink/60 sm:gap-8 md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                aria-current={link.to === pathname ? 'page' : undefined}
-                className={`transition-colors duration-300 hover:text-ink ${
-                  link.to === pathname ? 'text-ink' : ''
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrentPath(link.to, pathname)
+
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  aria-current={current ? 'page' : undefined}
+                  className={`transition-colors duration-300 hover:text-ink ${
+                    current ? 'text-ink' : ''
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </nav>
 
           {/* Die beiden Striche drehen sich zum Kreuz, sobald das Menue offen
@@ -143,19 +151,23 @@ function Header() {
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 bg-canvas/95 backdrop-blur-md md:hidden"
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMenuOpen(false)}
-                aria-current={link.to === pathname ? 'page' : undefined}
-                className={`text-3xl transition-colors duration-300 hover:text-ink ${
-                  link.to === pathname ? 'text-ink' : 'text-ink/70'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrentPath(link.to, pathname)
+
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={current ? 'page' : undefined}
+                  className={`text-3xl transition-colors duration-300 hover:text-ink ${
+                    current ? 'text-ink' : 'text-ink/70'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </motion.div>
         )}
       </AnimatePresence>

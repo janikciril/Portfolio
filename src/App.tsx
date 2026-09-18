@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
+import Project from './pages/Project'
 import Skills from './pages/Skills'
 import Work from './pages/Work'
 
@@ -43,6 +44,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/kompetenzen" element={<Skills />} />
         <Route path="/arbeiten" element={<Work />} />
+        <Route path="/arbeiten/:slug" element={<Project />} />
         <Route path="/kontakt" element={<Contact />} />
       </Routes>
     </>
