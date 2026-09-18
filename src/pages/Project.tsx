@@ -23,25 +23,31 @@ function Project() {
         <h1 className="text-2xl md:text-3xl">{project.title}</h1>
         <p className="mt-2 text-[13px] text-ink/40">{project.context}</p>
 
-        {/* 16:9 wie die Karten. Mit ID kommt YouTube ohne Tracking-Domain,
-            sonst bleibt das Still, bis ein Film hinterlegt ist. */}
-        <div className="relative mt-12 aspect-video overflow-hidden bg-ink/5">
-          {project.youtubeId ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
-              title={project.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-            />
-          ) : (
+        {/* 16:9 wie die Karten. Mit IDs kommen die Filme untereinander,
+            sonst bleibt das Still, bis etwas hinterlegt ist. */}
+        {project.youtubeIds.length > 0 ? (
+          <div className="mt-12 flex flex-col gap-8">
+            {project.youtubeIds.map((id, index) => (
+              <div key={id} className="relative aspect-video overflow-hidden bg-ink/5">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${id}`}
+                  title={index === 0 ? project.title : `${project.title} ${index + 1}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="relative mt-12 aspect-video overflow-hidden bg-ink/5">
             <img
               src={project.still}
               alt=""
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
-          )}
-        </div>
+          </div>
+        )}
 
         {project.description ? (
           <p className="mt-10 text-[13px] leading-relaxed">{project.description}</p>

@@ -12,8 +12,8 @@ export type Project = {
   context: string
   // Kurze Zeile unter dem Video auf der Projektseite.
   description: string
-  // YouTube-ID ohne URL. Fehlt sie, zeigt die Projektseite das Still.
-  youtubeId?: string
+  // YouTube-IDs ohne URL. Ist die Liste leer, zeigt die Projektseite das Still.
+  youtubeIds: string[]
   still: string
   // Bewusst eine Liste: Motion Graphics oder Titeldesign koennen spaeter
   // beiden Filtern angehoeren, ohne dass sich am Datenmodell etwas aendert.
@@ -24,11 +24,20 @@ const STUDY_CONTEXT = 'Multimedia Production, FH Graubünden'
 
 export const projects: Project[] = [
   {
+    slug: 'video-ad',
+    title: 'Video Ads',
+    context: 'Infinity.swiss',
+    description: '',
+    youtubeIds: ['MJQK5l4tj70', 'oRR8thaf_B8', 'FD27sYG1jq0'],
+    still: '/portfolio/video-ad.jpg',
+    categories: ['Video'],
+  },
+  {
     slug: 'das-buero',
     title: 'Das Büro',
     context: STUDY_CONTEXT,
     description: 'Colorgrading Projekt',
-    youtubeId: 'ffdbaByq7hk',
+    youtubeIds: ['ffdbaByq7hk'],
     still: '/portfolio/still-1.jpg',
     categories: ['Video'],
   },
@@ -37,7 +46,7 @@ export const projects: Project[] = [
     title: 'Facetten der Freiheit',
     context: STUDY_CONTEXT,
     description: 'Dokumentation über das Leben in Berlin',
-    youtubeId: 'KvPnbe4dOZQ',
+    youtubeIds: ['KvPnbe4dOZQ'],
     still: '/portfolio/still-2.jpg',
     categories: ['Video'],
   },
@@ -46,7 +55,7 @@ export const projects: Project[] = [
     title: 'Beyond Limits',
     context: STUDY_CONTEXT,
     description: 'Bericht mit Lena Müller',
-    youtubeId: '8NTOVYhRVQQ',
+    youtubeIds: ['8NTOVYhRVQQ'],
     still: '/portfolio/still-3.jpg',
     categories: ['Video'],
   },
