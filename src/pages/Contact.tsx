@@ -9,7 +9,7 @@ import useLightTheme from '../hooks/useLightTheme'
  * man Janik direkt erreicht, darunter, wo es die Arbeiten sonst noch gibt.
  */
 const DIRECT = [
-  { label: 'janik.honegger@bluewin.ch', href: 'mailto:janik.honegger@bluewin.ch' },
+  { label: 'info@janikhonegger.ch', href: 'mailto:info@janikhonegger.ch' },
   { label: '[Telefon entfernt]', href: 'tel:[entfernt]' },
 ]
 
