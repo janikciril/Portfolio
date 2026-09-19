@@ -50,7 +50,9 @@ function Project() {
         )}
 
         {project.description ? (
-          <p className="mt-10 text-[13px] leading-relaxed">{project.description}</p>
+          <p className="mt-10 whitespace-pre-line text-[13px] leading-relaxed">
+            {project.description}
+          </p>
         ) : null}
       </div>
     </main>

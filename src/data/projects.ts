@@ -27,7 +27,7 @@ export const projects: Project[] = [
     slug: 'video-ad',
     title: 'Video Ads',
     context: 'Infinity.swiss',
-    description: '',
+    description: 'Werbevideo für Infinity.swiss\ndirected by Stefan Wittwer',
     youtubeIds: ['MJQK5l4tj70', 'oRR8thaf_B8', 'FD27sYG1jq0'],
     still: '/portfolio/video-ad.jpg',
     categories: ['Video'],
