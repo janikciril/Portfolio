@@ -15,9 +15,7 @@ function ProjectCard({ project }: Props) {
       to={`/arbeiten/${project.slug}`}
       className="group relative block focus-visible:outline-none"
       initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      exit={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
       {/* Jede Karte ist 16:9, unabhaengig vom Original. object-cover schneidet

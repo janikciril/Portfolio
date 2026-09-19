@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
 
 import PortfolioFilter from '../components/PortfolioFilter'
 import ProjectCard from '../components/ProjectCard'
@@ -30,26 +29,17 @@ function Work() {
             Screenreader und die Gliederung des Dokuments fehlt er ohne. */}
         <h1 className="sr-only">Arbeiten</h1>
 
-        {/* Der Wechsel haengt am Filternamen: Die alte Auswahl blendet komplett
-            aus, danach die neue ein. */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={filter}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="grid w-full grid-cols-1 gap-5 md:grid-cols-2"
-          >
-            {visibleProjects.map((project) => (
-              <ProjectCard key={project.title} project={project} />
-            ))}
+        <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
 
-            {visibleProjects.length === 0 && (
-              <p className="text-sm text-ink/40 md:col-span-2">
-                In dieser Kategorie gibt es noch keine Projekte.
-              </p>
-            )}
-          </motion.div>
-        </AnimatePresence>
+          {visibleProjects.length === 0 && (
+            <p className="text-sm text-ink/40 md:col-span-2">
+              In dieser Kategorie gibt es noch keine Projekte.
+            </p>
+          )}
+        </div>
       </main>
 
       <PortfolioFilter active={filter} onChange={setFilter} />
