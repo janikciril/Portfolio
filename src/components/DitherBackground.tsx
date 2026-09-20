@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 /* ---------------------------------------------------------------------------
    Farben. Alles, was man zum Umfaerben braucht, steht hier.
@@ -33,8 +33,18 @@ const SPEED = 1.6
 /** Hoechstens so viele Bilder pro Sekunde. Mehr waere unsichtbar, kostet aber. */
 const FPS = 30
 
-/** Kantenlaenge eines Dither-Punktes in CSS-Pixeln. */
+/** Kantenlaenge eines Dither-Punktes in CSS-Pixeln, Desktop. */
 const DOT_SIZE = 4
+
+/**
+ * Auf dem Telefon sind 4 CSS-Pixel schon grobe Quadrate, weil der Kasten
+ * fast den ganzen Schirm fuellt und das Geraet oft 2x oder 3x rendert.
+ * Zwei CSS-Pixel bleiben ein erkennbares Raster, ohne zu klobigen Bloecken
+ * zu werden (vier Pixel fuellen auf dem Telefon fast den Schirm).
+ */
+const DOT_SIZE_MOBILE = 2
+
+const FINE_DITHER = '(max-width: 767px)'
 
 /**
  * Aufloesung des Verlaufs, relativ zur Anzeigeflaeche. Bewusst unter 1: Das
@@ -42,6 +52,17 @@ const DOT_SIZE = 4
  * weichen Verlaufs waeren also nicht zu sehen und kosten nur Fuellrate.
  */
 const RENDER_SCALE = 0.5
+
+function isFineDither() {
+  return window.matchMedia(FINE_DITHER).matches
+}
+
+/** Renderpixel pro CSS-Pixel. Mobil die Geraetepixel, sonst die halbe Flaeche. */
+function renderScale() {
+  if (!isFineDither()) return RENDER_SCALE
+
+  return Math.min(window.devicePixelRatio || 1, 2)
+}
 
 /* ---------------------------------------------------------------------------
    Das Dither-Muster.
@@ -292,6 +313,21 @@ function createProgram(gl: WebGLRenderingContext) {
 function DitherBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const ditherTile = useMemo(() => createDitherTile(), [])
+  const [dotSize, setDotSize] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia(FINE_DITHER).matches
+      ? DOT_SIZE_MOBILE
+      : DOT_SIZE,
+  )
+
+  useEffect(() => {
+    const media = window.matchMedia(FINE_DITHER)
+    const sync = () => setDotSize(media.matches ? DOT_SIZE_MOBILE : DOT_SIZE)
+
+    sync()
+    media.addEventListener('change', sync)
+
+    return () => media.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -327,18 +363,20 @@ function DitherBackground() {
     gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0)
 
     const uResolution = gl.getUniformLocation(program, 'uResolution')
+    const uScale = gl.getUniformLocation(program, 'uScale')
     const uTime = gl.getUniformLocation(program, 'uTime')
 
-    // Aendert sich nie, also einmalig setzen.
-    gl.uniform1f(gl.getUniformLocation(program, 'uScale'), RENDER_SCALE)
+    // Farben aendern sich nie, also einmalig setzen. uScale gehoert in resize:
+    // Mobil haengt es an der Geraetedichte und am Breakpoint.
     gl.uniform3fv(gl.getUniformLocation(program, 'uDeep'), readCanvasColor(canvas))
     gl.uniform3fv(gl.getUniformLocation(program, 'uMid'), toRgb(FLOW.mid))
     gl.uniform3fv(gl.getUniformLocation(program, 'uBright'), toRgb(FLOW.bright))
     gl.uniform3fv(gl.getUniformLocation(program, 'uHot'), toRgb(FLOW.hot))
 
     const resize = () => {
-      const width = Math.max(1, Math.round(canvas.clientWidth * RENDER_SCALE))
-      const height = Math.max(1, Math.round(canvas.clientHeight * RENDER_SCALE))
+      const scale = renderScale()
+      const width = Math.max(1, Math.round(canvas.clientWidth * scale))
+      const height = Math.max(1, Math.round(canvas.clientHeight * scale))
 
       // Nur das Neuanlegen des Zeichenpuffers haengt an der Groessenaenderung,
       // denn es kostet etwas und loescht den Inhalt. Viewport und Uniform
@@ -355,6 +393,7 @@ function DitherBackground() {
 
       gl.viewport(0, 0, width, height)
       gl.uniform2f(uResolution, width, height)
+      gl.uniform1f(uScale, scale)
     }
 
     const draw = (seconds: number) => {
@@ -413,7 +452,7 @@ function DitherBackground() {
         className="absolute inset-0 mix-blend-multiply"
         style={{
           backgroundImage: `url(${ditherTile})`,
-          backgroundSize: `${8 * DOT_SIZE}px ${8 * DOT_SIZE}px`,
+          backgroundSize: `${8 * dotSize}px ${8 * dotSize}px`,
           // Ohne pixelated interpoliert der Browser die 8x8-Kachel beim
           // Vergroessern weich und das Raster wird zu Matsch.
           imageRendering: 'pixelated',

@@ -33,8 +33,11 @@ function Home() {
       {/* Der Dither sitzt nur in diesem Kasten, nicht auf der ganzen Seite.
           Quer hinter dem Satz: breiter als hoch, in der Mitte der Hero.
           overflow-hidden schneidet die Formen an seinem Rand ab. */}
+      {/* Mobil kleiner und weich auslaufend: Ein hartes Rechteck voller
+          grober Rasterpunkte fuellt sonst fast den ganzen Schirm. Ab md
+          bleibt der bisherige, scharf beschnittene Kasten. */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[min(70vh,24rem)] w-[min(92vw,54rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[min(56vh,20rem)] w-[min(100vw,26rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_46%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_46%,transparent_76%)] md:h-[min(70vh,24rem)] md:w-[min(92vw,54rem)] md:[mask-image:none] md:[-webkit-mask-image:none]"
         aria-hidden="true"
       >
         <DitherBackground />
