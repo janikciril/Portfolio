@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import DitherBackground from '../components/DitherBackground'
 import useDocumentTitle from '../hooks/useDocumentTitle'
@@ -7,10 +6,6 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 const heroChars = Array.from('I make stuff.')
 
 const LETTER_DELAY = 80
-const REVEAL_DURATION = 1000
-
-// Der Pfeil folgt erst, wenn der letzte Buchstabe fertig eingeblendet ist.
-const arrowDelay = (heroChars.length - 1) * LETTER_DELAY + REVEAL_DURATION
 
 function Home() {
   const [revealed, setRevealed] = useState(false)
@@ -19,7 +14,7 @@ function Home() {
 
   useEffect(() => {
     // Kurz warten, damit der Ausgangszustand einmal gerendert wird
-    // und der Browser die Transition tatsächlich animiert.
+    // und der Browser die Transition tatsaechlich animiert.
     const timeout = setTimeout(() => setRevealed(true), 50)
 
     return () => clearTimeout(timeout)
@@ -61,36 +56,6 @@ function Home() {
           </span>
         ))}
       </h1>
-
-      <div
-        className={`absolute bottom-10 transition-opacity duration-1000 ease-out ${
-          revealed ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ transitionDelay: `${arrowDelay}ms` }}
-      >
-        {/* Fuehrt jetzt auf die Arbeiten statt zu einem Abschnitt weiter unten:
-            Diese Seite endet mit dem Viewport. Der Pfeil bleibt der Weg
-            hinein, damit die Landingpage keine Sackgasse ist. */}
-        <Link
-          to="/arbeiten"
-          aria-label="Zu den Arbeiten"
-          className="block animate-bounce text-ink/40 transition-colors duration-300 hover:text-ink"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </Link>
-      </div>
     </main>
   )
 }
