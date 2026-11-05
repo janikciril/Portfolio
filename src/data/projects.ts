@@ -55,15 +55,6 @@ export const projects: Project[] = [
     categories: ['Video'],
   },
   {
-    slug: 'beyond-limits',
-    title: 'Beyond Limits',
-    context: STUDY_CONTEXT,
-    description: 'Bericht mit Lena Müller',
-    youtubeIds: ['8NTOVYhRVQQ'],
-    still: '/portfolio/still-3.jpg',
-    categories: ['Video'],
-  },
-  {
     slug: 'katerzmorga',
     title: 'Katerzmorga',
     context: STUDY_CONTEXT,
@@ -72,6 +63,15 @@ export const projects: Project[] = [
     channelUrl: 'https://www.youtube.com/@Katerzmorga',
     channelLabel: '@katerzmorga',
     still: '/portfolio/katerzmorga.png',
+    categories: ['Video'],
+  },
+  {
+    slug: 'beyond-limits',
+    title: 'Beyond Limits',
+    context: STUDY_CONTEXT,
+    description: 'Bericht mit Lena Müller',
+    youtubeIds: ['8NTOVYhRVQQ'],
+    still: '/portfolio/still-3.jpg',
     categories: ['Video'],
   },
 ]
