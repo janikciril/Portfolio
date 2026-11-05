@@ -15,6 +15,25 @@ function Project() {
     return <Navigate to="/arbeiten" replace />
   }
 
+  // Einzelne Filme und optional eine Playlist (z. B. ganzer Kanal) landen in
+  // derselben Liste, damit die Darstellung gleich bleibt.
+  const embeds = [
+    ...project.youtubeIds.map((id, index) => ({
+      key: id,
+      src: `https://www.youtube-nocookie.com/embed/${id}`,
+      title: index === 0 ? project.title : `${project.title} ${index + 1}`,
+    })),
+    ...(project.youtubePlaylistId
+      ? [
+          {
+            key: project.youtubePlaylistId,
+            src: `https://www.youtube-nocookie.com/embed/videoseries?list=${project.youtubePlaylistId}`,
+            title: project.title,
+          },
+        ]
+      : []),
+  ]
+
   return (
     // Titel, Film und Zeile darunter sitzen auf einer Mittelachse. Die
     // Breite bleibt begrenzt, damit der Film nicht die ganze Seite fuellt.
@@ -25,13 +44,13 @@ function Project() {
 
         {/* 16:9 wie die Karten. Mit IDs kommen die Filme untereinander,
             sonst bleibt das Still, bis etwas hinterlegt ist. */}
-        {project.youtubeIds.length > 0 ? (
+        {embeds.length > 0 ? (
           <div className="mt-12 flex flex-col gap-8">
-            {project.youtubeIds.map((id, index) => (
-              <div key={id} className="relative aspect-video overflow-hidden bg-ink/5">
+            {embeds.map((embed) => (
+              <div key={embed.key} className="relative aspect-video overflow-hidden bg-ink/5">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${id}`}
-                  title={index === 0 ? project.title : `${project.title} ${index + 1}`}
+                  src={embed.src}
+                  title={embed.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                   className="absolute inset-0 h-full w-full"
