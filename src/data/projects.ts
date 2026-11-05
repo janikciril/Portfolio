@@ -14,9 +14,10 @@ export type Project = {
   description: string
   // YouTube-IDs ohne URL. Ist die Liste leer, zeigt die Projektseite das Still.
   youtubeIds: string[]
-  // Optional: ID einer YouTube-Playlist (z. B. alle Uploads eines Kanals).
-  // Wird nach den einzelnen Filmen als Embed angezeigt.
-  youtubePlaylistId?: string
+  // Optional: Link zum YouTube-Kanal. Steht unter den Filmen, vor der Zeile.
+  channelUrl?: string
+  // Text des Kanal-Links. Ohne Angabe steht dort "YouTube-Kanal".
+  channelLabel?: string
   still: string
   // Bewusst eine Liste: Motion Graphics oder Titeldesign koennen spaeter
   // beiden Filtern angehoeren, ohne dass sich am Datenmodell etwas aendert.
@@ -67,10 +68,9 @@ export const projects: Project[] = [
     title: 'Katerzmorga',
     context: STUDY_CONTEXT,
     description: 'Satire Nachrichtensendung',
-    youtubeIds: [],
-    // Uploads-Playlist des Kanals @Katerzmorga: Kanal-ID UCAnkJr288H4Py9zj9BtG4bQ
-    // mit UC durch UU ersetzt. Neue Folgen erscheinen dadurch automatisch.
-    youtubePlaylistId: 'UUAnkJr288H4Py9zj9BtG4bQ',
+    youtubeIds: ['YgWX_aZ1Ktw'],
+    channelUrl: 'https://www.youtube.com/@Katerzmorga',
+    channelLabel: '@katerzmorga',
     still: '/portfolio/katerzmorga.png',
     categories: ['Video'],
   },

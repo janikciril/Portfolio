@@ -15,25 +15,6 @@ function Project() {
     return <Navigate to="/arbeiten" replace />
   }
 
-  // Einzelne Filme und optional eine Playlist (z. B. ganzer Kanal) landen in
-  // derselben Liste, damit die Darstellung gleich bleibt.
-  const embeds = [
-    ...project.youtubeIds.map((id, index) => ({
-      key: id,
-      src: `https://www.youtube-nocookie.com/embed/${id}`,
-      title: index === 0 ? project.title : `${project.title} ${index + 1}`,
-    })),
-    ...(project.youtubePlaylistId
-      ? [
-          {
-            key: project.youtubePlaylistId,
-            src: `https://www.youtube-nocookie.com/embed/videoseries?list=${project.youtubePlaylistId}`,
-            title: project.title,
-          },
-        ]
-      : []),
-  ]
-
   return (
     // Titel, Film und Zeile darunter sitzen auf einer Mittelachse. Die
     // Breite bleibt begrenzt, damit der Film nicht die ganze Seite fuellt.
@@ -44,13 +25,13 @@ function Project() {
 
         {/* 16:9 wie die Karten. Mit IDs kommen die Filme untereinander,
             sonst bleibt das Still, bis etwas hinterlegt ist. */}
-        {embeds.length > 0 ? (
+        {project.youtubeIds.length > 0 ? (
           <div className="mt-12 flex flex-col gap-8">
-            {embeds.map((embed) => (
-              <div key={embed.key} className="relative aspect-video overflow-hidden bg-ink/5">
+            {project.youtubeIds.map((id, index) => (
+              <div key={id} className="relative aspect-video overflow-hidden bg-ink/5">
                 <iframe
-                  src={embed.src}
-                  title={embed.title}
+                  src={`https://www.youtube-nocookie.com/embed/${id}`}
+                  title={index === 0 ? project.title : `${project.title} ${index + 1}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                   className="absolute inset-0 h-full w-full"
@@ -68,8 +49,24 @@ function Project() {
           </div>
         )}
 
+        {/* Der Kanal steht direkt unter dem Film, noch vor der Zeile. */}
+        {project.channelUrl ? (
+          <p className="mt-10 text-[13px] leading-relaxed">
+            <a
+              href={project.channelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-opacity duration-300 hover:opacity-60"
+            >
+              {project.channelLabel ?? 'YouTube-Kanal'}
+            </a>
+          </p>
+        ) : null}
+
         {project.description ? (
-          <p className="mt-10 whitespace-pre-line text-[13px] leading-relaxed">
+          <p
+            className={`${project.channelUrl ? 'mt-4' : 'mt-10'} whitespace-pre-line text-[13px] leading-relaxed`}
+          >
             {project.description}
           </p>
         ) : null}
