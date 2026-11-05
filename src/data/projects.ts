@@ -28,6 +28,19 @@ const STUDY_CONTEXT = 'Multimedia Production, FH Graubünden'
 
 export const projects: Project[] = [
   {
+    slug: 'papa',
+    title: 'Papa',
+    context: STUDY_CONTEXT,
+    // Leere Zeile = Absatz (die Projektseite setzt whitespace-pre-line).
+    description: 'Herzensprojekt\n\nGeschichte eines Vaters',
+    // Noch kein YouTube-Link: Solange die Liste leer ist, zeigt die
+    // Projektseite das Still als Platzhalter. Sobald der Film online ist,
+    // hier die ID eintragen.
+    youtubeIds: [],
+    still: '/portfolio/papa.jpg',
+    categories: ['Video'],
+  },
+  {
     slug: 'video-ad',
     title: 'Video Ads',
     context: 'Infinity.swiss',
