@@ -41,6 +41,15 @@ export const projects: Project[] = [
     categories: ['Video'],
   },
   {
+    slug: 'simons-kaffeeroesterei',
+    title: 'Simons Kaffee Rösterei',
+    context: 'FH Graubünden',
+    description: 'Dokumentarisches Portrait über Kaffeeröster Simon Inniger',
+    youtubeIds: ['t-DohLAX7yw'],
+    still: '/portfolio/kaffeeroesterei.jpg',
+    categories: ['Video'],
+  },
+  {
     slug: 'video-ad',
     title: 'Video Ads',
     context: 'Infinity.swiss',
