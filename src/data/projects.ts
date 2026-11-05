@@ -43,19 +43,10 @@ export const projects: Project[] = [
   {
     slug: 'simons-kaffeeroesterei',
     title: 'Simons Kaffee Rösterei',
-    context: 'FH Graubünden',
+    context: STUDY_CONTEXT,
     description: 'Dokumentarisches Portrait über Kaffeeröster Simon Inniger',
     youtubeIds: ['t-DohLAX7yw'],
     still: '/portfolio/kaffeeroesterei.jpg',
-    categories: ['Video'],
-  },
-  {
-    slug: 'video-ad',
-    title: 'Video Ads',
-    context: 'Infinity.swiss',
-    description: 'Werbevideo für Infinity.swiss\ndirected by Stefan Wittwer',
-    youtubeIds: ['MJQK5l4tj70', 'oRR8thaf_B8', 'FD27sYG1jq0'],
-    still: '/portfolio/video-ad.jpg',
     categories: ['Video'],
   },
   {
@@ -94,6 +85,15 @@ export const projects: Project[] = [
     description: 'Bericht mit Lena Müller',
     youtubeIds: ['8NTOVYhRVQQ'],
     still: '/portfolio/still-3.jpg',
+    categories: ['Video'],
+  },
+  {
+    slug: 'video-ad',
+    title: 'Video Ads',
+    context: 'Infinity.swiss',
+    description: 'Werbevideo für Infinity.swiss\ndirected by Stefan Wittwer',
+    youtubeIds: ['MJQK5l4tj70', 'oRR8thaf_B8', 'FD27sYG1jq0'],
+    still: '/portfolio/video-ad.jpg',
     categories: ['Video'],
   },
 ]
