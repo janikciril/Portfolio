@@ -49,9 +49,11 @@ function Project() {
           </div>
         )}
 
-        {/* Der Kanal steht direkt unter dem Film, noch vor der Zeile. */}
+        {/* Der Kanal steht direkt unter dem Film, noch vor der Zeile. Link und
+            Beschreibung teilen sich denselben Zeilenabstand und haengen eng
+            aneinander, damit sie als ein Text lesen und nicht als Absaetze. */}
         {project.channelUrl ? (
-          <p className="mt-10 text-[13px] leading-relaxed">
+          <p className="mt-10 text-[13px] leading-snug">
             <a
               href={project.channelUrl}
               target="_blank"
@@ -65,7 +67,7 @@ function Project() {
 
         {project.description ? (
           <p
-            className={`${project.channelUrl ? 'mt-4' : 'mt-10'} whitespace-pre-line text-[13px] leading-relaxed`}
+            className={`${project.channelUrl ? 'mt-1' : 'mt-10'} whitespace-pre-line text-[13px] leading-snug`}
           >
             {project.description}
           </p>
