@@ -1,10 +1,19 @@
 @import 'tailwindcss';
 
-/* Nur der normale Latin-Schnitt: Libre Baskerville wird ausschliesslich im Hero
-   gebraucht, und der steht in regulaerer Staerke. Browser laden die Datei
-   ausserdem nur dann, wenn Baskerville lokal fehlt, weil es in --font-hero
-   davor steht. */
-@import '@fontsource/libre-baskerville/latin-400.css';
+/* Nur der normale Latin-Schnitt: Baskervville wird ausschliesslich auf der
+   Startseite gebraucht, und die steht in regulaerer Staerke (400). */
+@import '@fontsource/baskervville/latin-400.css';
+
+/* Satoshi als Variable Font: eine Datei (42 KB) deckt alle Staerken von 300
+   bis 900 ab, statt fuer jede Staerke eine eigene zu laden. Die Lizenz (ITF
+   Free Font License) erlaubt Self-Hosting und liegt neben der Datei. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./assets/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   /* Die zwei Grundfarben der Seite. Als Tokens statt als feste Werte in den
@@ -14,16 +23,22 @@
   --color-ink: #f2f0eb;
   --color-accent: #da321c;
 
-  /* Grundschrift der ganzen Seite: Navigation, Logo, Projekttitel, Fliesstext.
-     Tailwind leitet die Basis-Schrift ueber --font-sans her. Helvetica Neue
-     liegt nur auf Apple-Systemen, darum die uebliche Grotesk-Kette dahinter. */
-  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* Der Footer steht immer im Gegensatz zur Seite: auf den dunklen Seiten
+     weiss mit dunkler Schrift, auf den hellen dunkel wie die Startseite mit
+     heller Schrift. Eigene Tokens statt canvas und ink, weil der helle Footer
+     rein weiss sein soll und der dunkle den Ton der Startseite braucht, nicht
+     das Grau der hellen Seiten. */
+  --color-footer: #ffffff;
+  --color-footer-ink: #061319;
 
-  /* Nur fuer den Hero-Satz. Baskerville liegt ebenfalls nur auf Apple-Systemen,
-     Libre Baskerville springt als mitgelieferter Webfont ueberall sonst ein.
-     Sobald eine lizenzierte Datei vorliegt, genuegt hier ein @font-face plus
-     deren Name am Anfang dieser Liste. */
-  --font-hero: Baskerville, 'Libre Baskerville', serif;
+  /* Grundschrift der ganzen Seite: Navigation, Logo, Projekttitel, Fliesstext,
+     Buttons. Tailwind leitet die Basis-Schrift ueber --font-sans her. Die
+     Grotesk-Kette dahinter greift, solange Satoshi noch laedt oder fehlt. */
+  --font-sans: 'Satoshi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Nur fuer die Saetze der Startseite. Baskervville kommt als mitgelieferter
+     Webfont und sieht damit auf jedem Geraet gleich aus. */
+  --font-hero: 'Baskervville', serif;
 }
 
 /* Die Unterseiten drehen die beiden Grundfarben um. Weil jede Komponente ihre
@@ -39,6 +54,11 @@
 [data-theme='light'] {
   --color-canvas: #ffffff;
   --color-ink: #111111;
+
+  /* Der Footer dreht mit. Dunkel wie die Startseite (#061319), Schrift im
+     hellen Ton der Startseite. */
+  --color-footer: #061319;
+  --color-footer-ink: #f2f0eb;
 }
 
 html {

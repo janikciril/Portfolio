@@ -68,7 +68,7 @@ function ProjectCard({ project }: Props) {
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 group-[.is-peeked]:opacity-100">
             <div className="absolute inset-0 bg-black/20" />
             <div className="relative w-full translate-y-[30%] px-2.5 text-center transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 group-[.is-peeked]:translate-y-0">
-              <h2 className="text-[13px] font-normal leading-[1.25] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+              <h2 className="text-[13px] font-medium leading-[1.25] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
                 {project.title}
               </h2>
               <p className="mt-1 text-[13px] font-normal leading-[1.6] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">

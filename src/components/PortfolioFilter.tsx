@@ -41,7 +41,7 @@ function PortfolioFilter({ active, onChange }: Props) {
               // unterscheidet sie. Der aktive Knopf stand vorher auf text-ink,
               // was auf dem Rot bei 14px nur 4,01:1 ergab; ausgestanzt sind es
               // 4,72:1 und damit ueber der Anforderung.
-              className={`rounded-none px-3 py-3 text-sm whitespace-nowrap text-canvas transition-colors duration-300 sm:px-4 sm:py-1.5 ${
+              className={`rounded-none px-3 py-3 text-sm font-medium whitespace-nowrap text-canvas transition-colors duration-300 sm:px-4 sm:py-1.5 ${
                 isActive ? 'bg-accent' : 'bg-ink hover:bg-ink/70'
               }`}
             >

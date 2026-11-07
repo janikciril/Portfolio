@@ -73,7 +73,7 @@ function Header() {
           <Link
             to="/"
             aria-label="Janik Honegger – zum Seitenanfang"
-            className="flex items-center text-2xl leading-none sm:text-3xl"
+            className="flex items-center text-2xl leading-none font-bold sm:text-3xl"
           >
             {/* overflow-hidden klippt nicht nur seitlich, sondern auch oben und
                 unten an der Zeilenhoehe. Wegen leading-none ist die Box genau
@@ -93,7 +93,7 @@ function Header() {
           {/* Die Seite, auf der man steht, steht in voller Farbe. Projektseiten
               unter /arbeiten zaehlen zur selben Rubrik, deshalb reicht der
               Praefix. */}
-          <nav className="hidden items-center gap-5 text-sm text-ink/60 sm:gap-8 md:flex">
+          <nav className="hidden items-center gap-5 text-sm font-medium text-ink/60 sm:gap-8 md:flex">
             {navLinks.map((link) => {
               const current = isCurrentPath(link.to, pathname)
 
@@ -160,7 +160,7 @@ function Header() {
                   to={link.to}
                   onClick={() => setMenuOpen(false)}
                   aria-current={current ? 'page' : undefined}
-                  className={`text-3xl transition-colors duration-300 hover:text-ink ${
+                  className={`text-3xl font-medium transition-colors duration-300 hover:text-ink ${
                     current ? 'text-ink' : 'text-ink/70'
                   }`}
                 >

@@ -73,7 +73,7 @@ function About() {
         <div className="flex flex-col gap-5 text-sm leading-relaxed md:pt-2 md:text-base">
           {/* Die Sprachwahl steht ueber dem Text, die aktive Sprache in voller
               Farbe wie der aktive Punkt der Navigation. */}
-          <div className="flex gap-4 text-[13px]" role="group" aria-label="Sprache / Language">
+          <div className="flex gap-4 text-[13px] font-medium" role="group" aria-label="Sprache / Language">
             {LANGUAGES.map((code) => (
               <button
                 key={code}

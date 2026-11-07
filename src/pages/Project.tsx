@@ -20,7 +20,7 @@ function Project() {
     // Breite bleibt begrenzt, damit der Film nicht die ganze Seite fuellt.
     <main className="relative z-10 min-h-dvh px-6 pt-28 pb-24 md:px-10">
       <div className="mx-auto w-full max-w-4xl text-center">
-        <h1 className="text-2xl md:text-3xl">{project.title}</h1>
+        <h1 className="text-2xl font-medium md:text-3xl">{project.title}</h1>
         <p className="mt-2 text-[13px] text-ink/40">{project.context}</p>
 
         {/* 16:9 wie die Karten. Mit IDs kommen die Filme untereinander,
