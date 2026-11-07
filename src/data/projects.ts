@@ -46,7 +46,7 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     description: 'Dokumentarisches Portrait über Kaffeeröster Simon Inniger',
     youtubeIds: ['t-DohLAX7yw'],
-    still: '/portfolio/kaffeeroesterei.jpg',
+    still: '/portfolio/simons-kaffeeroesterei.jpg',
     categories: ['Video'],
   },
   {
