@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
+import Footer from './components/Footer'
 import Header from './components/Header'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
+import Privacy from './pages/Privacy'
 import Project from './pages/Project'
 import Work from './pages/Work'
 
@@ -48,7 +50,10 @@ function App() {
         <Route path="/arbeiten" element={<Work />} />
         <Route path="/arbeiten/:slug" element={<Project />} />
         <Route path="/kontakt" element={<Contact />} />
+        <Route path="/datenschutz" element={<Privacy />} />
       </Routes>
+
+      <Footer />
     </>
   )
 }
