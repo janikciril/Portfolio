@@ -55,7 +55,7 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     description: 'Colorgrading Projekt',
     youtubeIds: ['ffdbaByq7hk'],
-    still: '/portfolio/still-1.jpg',
+    still: '/portfolio/das-buero.jpg',
     categories: ['Video'],
   },
   {
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     description: 'Dokumentation über das Leben in Berlin',
     youtubeIds: ['KvPnbe4dOZQ'],
-    still: '/portfolio/still-2.jpg',
+    still: '/portfolio/facetten-der-freiheit.jpg',
     categories: ['Video'],
   },
   {
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     context: STUDY_CONTEXT,
     description: 'Bericht mit Lena Müller',
     youtubeIds: ['8NTOVYhRVQQ'],
-    still: '/portfolio/still-3.jpg',
+    still: '/portfolio/beyond-limits.jpg',
     categories: ['Video'],
   },
   {
