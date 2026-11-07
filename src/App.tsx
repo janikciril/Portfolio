@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import Header from './components/Header'
+import About from './pages/About'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import Project from './pages/Project'
-import Skills from './pages/Skills'
 import Work from './pages/Work'
 
 /**
@@ -42,7 +42,9 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/kompetenzen" element={<Skills />} />
+        <Route path="/ueber-mich" element={<About />} />
+        {/* Alte Adresse der Seite, falls irgendwo noch darauf verlinkt wird. */}
+        <Route path="/kompetenzen" element={<Navigate to="/ueber-mich" replace />} />
         <Route path="/arbeiten" element={<Work />} />
         <Route path="/arbeiten/:slug" element={<Project />} />
         <Route path="/kontakt" element={<Contact />} />

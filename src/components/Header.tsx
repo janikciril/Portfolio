@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 
 // Jeder Punkt ist eine eigene Seite. Die Reihenfolge ist die der Navigation.
 const navLinks = [
-  { label: 'Kompetenzen', to: '/kompetenzen' },
+  { label: 'Über mich', to: '/ueber-mich' },
   { label: 'Arbeiten', to: '/arbeiten' },
   { label: 'Kontakt', to: '/kontakt' },
 ]
