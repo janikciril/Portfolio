@@ -66,7 +66,7 @@ function Home() {
             onAnimationComplete={() => setButtonReady(true)}
             className={LINE_CLASS}
           >
-            {"Let's tell your story..."}
+            {"So let's tell yours..."}
           </TextEffect>
         </div>
 
