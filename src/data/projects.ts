@@ -18,6 +18,9 @@ export type Project = {
   channelUrl?: string
   // Text des Kanal-Links. Ohne Angabe steht dort "YouTube-Kanal".
   channelLabel?: string
+  // Optional: Film noch nicht oeffentlich. Die Projektseite zeigt "Coming soon"
+  // ueber dem Bild und darunter diesen Text als Begruendung.
+  comingSoon?: string
   still: string
   // Bewusst eine Liste: Motion Graphics oder Titeldesign koennen spaeter
   // beiden Filtern angehoeren, ohne dass sich am Datenmodell etwas aendert.
@@ -38,6 +41,8 @@ export const projects: Project[] = [
     // Projektseite das Still als Platzhalter. Sobald der Film online ist,
     // hier die ID eintragen.
     youtubeIds: [],
+    comingSoon:
+      'Der Film wurde bei einem Kurzfilmwettbewerb eingereicht und kann deshalb noch nicht veröffentlicht werden.',
     still: '/portfolio/papa.jpg',
     categories: ['Video'],
   },

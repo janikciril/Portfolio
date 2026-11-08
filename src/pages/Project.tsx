@@ -23,6 +23,16 @@ function Project() {
         <h1 className="text-2xl font-medium md:text-3xl">{project.title}</h1>
         <p className="mt-2 text-[13px] text-ink/40">{project.context}</p>
 
+        {/* Noch nicht oeffentlich: Hinweis zwischen Titel und Bild. */}
+        {project.comingSoon ? (
+          <div className="mt-6">
+            <p className="text-[13px] font-medium tracking-[0.2em] uppercase">Coming soon</p>
+            <p className="mx-auto mt-2 max-w-md text-[13px] leading-snug text-ink/60">
+              {project.comingSoon}
+            </p>
+          </div>
+        ) : null}
+
         {/* 16:9 wie die Karten. Mit IDs kommen die Filme untereinander,
             sonst bleibt das Still, bis etwas hinterlegt ist. */}
         {project.youtubeIds.length > 0 ? (
