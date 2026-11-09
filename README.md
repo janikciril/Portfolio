@@ -27,11 +27,15 @@ Ein neues Projekt ist ein Eintrag in `src/data/projects.ts` plus ein Bild in `pu
 
 ## Kontaktformular
 
-Das Formular ist fertig, aber ausgeschaltet (`CONTACT_FORM_ENABLED` in `src/data/contact.ts`). Zum Einschalten:
+Das Formular (`src/components/ContactForm.tsx`) schickt die Eingaben per `fetch` an `/api/contact` (`api/contact.ts`), das über die Resend-API eine E-Mail verschickt. Es ist über `CONTACT_FORM_ENABLED` in `src/data/contact.ts` eingeschaltet. Der Schalter steuert auch den passenden Abschnitt der Datenschutzerklärung.
 
-1. Bei Resend ein Konto anlegen, einen API-Schlüssel erzeugen und die Absender-Domain bestätigen.
-2. Auf Vercel die Variablen aus `.env.example` eintragen (`RESEND_API_KEY`, `CONTACT_FROM`, optional `CONTACT_TO`) und neu deployen.
-3. `CONTACT_FORM_ENABLED` auf `true` setzen. Der Schalter blendet auch den passenden Abschnitt der Datenschutzerklärung ein.
+Auf Vercel (Settings > Environment Variables) braucht es:
+
+- `RESEND_API_KEY`: API-Schlüssel von Resend (Pflicht)
+- `CONTACT_FROM`: Absender mit bei Resend bestätigter Domain, z. B. `Kontaktformular <kontakt@janikhonegger.ch>`
+- `CONTACT_TO`: Empfänger (optional, Standard `info@janikhonegger.ch`)
+
+Nach Änderungen an den Variablen neu deployen. Lokal liefert `npm run dev` die Funktion nicht aus. Zum Testen mit `.env.local` (siehe `.env.example`, bleibt ausserhalb von Git) `npx vercel dev` verwenden.
 
 ## Schriften
 

@@ -5,7 +5,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
 /** Stand der Erklaerung. Bei jeder inhaltlichen Aenderung mitziehen. */
-const LAST_UPDATED = '7. November 2026'
+const LAST_UPDATED = '9. November 2026'
 
 /** Alle Links im Text: unterstrichen, beim Hover leicht abgedunkelt. */
 const LINK_CLASS = 'underline underline-offset-4 transition-opacity duration-300 hover:opacity-60'
