@@ -25,6 +25,8 @@ const ADDRESS_CLASS = CONTACT_FORM_ENABLED
   ? 'flex flex-col items-start gap-8 text-left text-sm font-medium not-italic md:items-end md:text-right md:text-base'
   : 'ml-auto flex flex-col items-end gap-8 text-right text-sm font-medium not-italic md:text-base'
 
+const LINK_CLASS = 'underline-offset-4 transition-colors duration-300 hover:underline'
+
 const GROUP_CLASS = CONTACT_FORM_ENABLED
   ? 'flex flex-col items-start gap-1 md:items-end'
   : 'flex flex-col items-end gap-1'
@@ -43,7 +45,7 @@ function Contact() {
           <a
             key={entry.href}
             href={entry.href}
-            className="underline-offset-4 transition-colors duration-300 hover:underline"
+            className={LINK_CLASS}
           >
             {entry.label}
           </a>
@@ -57,7 +59,7 @@ function Contact() {
             href={entry.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline-offset-4 transition-colors duration-300 hover:underline"
+            className={LINK_CLASS}
           >
             {entry.label}
           </a>

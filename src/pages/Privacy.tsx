@@ -7,6 +7,9 @@ import useLightTheme from '../hooks/useLightTheme'
 /** Stand der Erklaerung. Bei jeder inhaltlichen Aenderung mitziehen. */
 const LAST_UPDATED = '7. November 2026'
 
+/** Alle Links im Text: unterstrichen, beim Hover leicht abgedunkelt. */
+const LINK_CLASS = 'underline underline-offset-4 transition-opacity duration-300 hover:opacity-60'
+
 type ExternalLinkProps = {
   href: string
   children: ReactNode
@@ -15,12 +18,7 @@ type ExternalLinkProps = {
 /** Link nach aussen: neuer Tab, ohne dass die Gegenseite etwas ueber uns erfaehrt. */
 function ExternalLink({ href, children }: ExternalLinkProps) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline underline-offset-4 transition-opacity duration-300 hover:opacity-60"
-    >
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
       {children}
     </a>
   )
@@ -75,17 +73,11 @@ function Privacy() {
           <p>
             Verantwortlich für die Datenbearbeitung auf dieser Webseite ist Janik Honegger. Du
             erreichst mich per E-Mail unter{' '}
-            <a
-              href={EMAIL.href}
-              className="underline underline-offset-4 transition-opacity duration-300 hover:opacity-60"
-            >
+            <a href={EMAIL.href} className={LINK_CLASS}>
               {EMAIL.label}
             </a>{' '}
             oder telefonisch unter{' '}
-            <a
-              href={PHONE.href}
-              className="underline underline-offset-4 transition-opacity duration-300 hover:opacity-60"
-            >
+            <a href={PHONE.href} className={LINK_CLASS}>
               {PHONE.label}
             </a>
             .

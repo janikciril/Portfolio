@@ -3,9 +3,7 @@ logs
 *.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
 # Dependencies
 node_modules
@@ -13,7 +11,6 @@ node_modules
 # Build
 dist
 dist-ssr
-build
 coverage
 *.tsbuildinfo
 
@@ -21,8 +18,6 @@ coverage
 .env
 .env.*
 !.env.example
-!.env.sample
-!.env.template
 *.local
 
 # Keys, certificates, and credentials
@@ -49,13 +44,8 @@ secrets.json
 auth.json
 .npmrc
 
-# Cloud / SaaS tokens
-.aws/
-.gcloud/
-.firebase/
+# Hosting
 .vercel
-.netlify
-.sentryclirc
 
 # Editor directories and files
 .vscode/*
@@ -63,23 +53,8 @@ auth.json
 .idea
 .DS_Store
 Thumbs.db
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?
 
-# Unkomprimierte Bild-Originale (nur lokal, nicht im Build)
-originals
-
-# Lizenzierte Schriften: Die Lizenz erlaubt keine Weiterverbreitung,
-# deshalb bleiben die Dateien lokal und werden erst beim Deployment ergaenzt.
-public/fonts/*
-!public/fonts/.gitkeep
-
-# OS / misc
-*.bak
-*.tmp
+# Caches
 .cache
-.turbo
 .eslintcache
