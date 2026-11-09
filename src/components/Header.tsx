@@ -73,20 +73,38 @@ function Header() {
           <Link
             to="/"
             aria-label="Janik Honegger – zum Seitenanfang"
-            className="flex items-center text-2xl leading-none font-bold sm:text-3xl"
+            className="flex flex-col items-start"
           >
-            {/* overflow-hidden klippt nicht nur seitlich, sondern auch oben und
-                unten an der Zeilenhoehe. Wegen leading-none ist die Box genau
-                1em hoch, die Unterlaengen von "gg" ragen aber darueber hinaus.
-                py-1 vergroessert die Klipp-Box, -my-1 nimmt die Hoehe fuer das
-                Layout wieder zurueck. */}
-            <span>J</span>
-            <span className={collapsing}>
-              <span className="-my-1 overflow-hidden py-1">anik&nbsp;</span>
+            <span className="flex items-center text-2xl leading-none font-bold sm:text-3xl">
+              {/* overflow-hidden klippt nicht nur seitlich, sondern auch oben und
+                  unten an der Zeilenhoehe. Wegen leading-none ist die Box genau
+                  1em hoch, die Unterlaengen von "gg" ragen aber darueber hinaus.
+                  py-1 vergroessert die Klipp-Box, -my-1 nimmt die Hoehe fuer das
+                  Layout wieder zurueck. */}
+              <span>J</span>
+              <span className={collapsing}>
+                <span className="-my-1 overflow-hidden py-1">anik&nbsp;</span>
+              </span>
+              <span>H</span>
+              <span className={collapsing}>
+                <span className="-my-1 overflow-hidden py-1">onegger</span>
+              </span>
             </span>
-            <span>H</span>
-            <span className={collapsing}>
-              <span className="-my-1 overflow-hidden py-1">onegger</span>
+
+            {/* Die Funktion steht unter dem Namen, gleiche Schrift, aber leicht.
+                Beim Scrollen faehrt sie mit dem Namen ein: Neben dem
+                zusammengezogenen "JH" haette sie keinen Bezug mehr. Unter md
+                fehlt der Platz, dort bleibt es beim "JH". */}
+            <span
+              className={`hidden transition-all duration-500 ease-in-out md:grid ${
+                scrolled ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+              }`}
+            >
+              <span className="overflow-hidden">
+                <span className="block pt-1.5 text-[13px] leading-snug font-light">
+                  Multimediaproducer
+                </span>
+              </span>
             </span>
           </Link>
 
