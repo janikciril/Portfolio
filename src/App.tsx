@@ -6,6 +6,7 @@ import Header from './components/Header'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
+import Impressum from './pages/Impressum'
 import Privacy from './pages/Privacy'
 import Project from './pages/Project'
 import Work from './pages/Work'
@@ -51,6 +52,7 @@ function App() {
         <Route path="/arbeiten/:slug" element={<Project />} />
         <Route path="/kontakt" element={<Contact />} />
         <Route path="/datenschutz" element={<Privacy />} />
+        <Route path="/impressum" element={<Impressum />} />
       </Routes>
 
       <Footer />

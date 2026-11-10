@@ -5,6 +5,11 @@ import { EMAIL, PHONE } from '../data/contact'
 /** Die Kontaktdaten stehen als Kapseln unter dem Namen. */
 const CONTACTS = [EMAIL, PHONE]
 
+const LEGAL_LINKS = [
+  { label: 'Impressum', to: '/impressum' },
+  { label: 'Datenschutz', to: '/datenschutz' },
+]
+
 /**
  * Der Footer: Name gross und fett, darunter die Kontaktdaten als Kapseln,
  * unten Copyright und Datenschutz.
@@ -48,13 +53,16 @@ function Footer() {
       <div className="mt-16 flex flex-col gap-3 text-[13px] sm:flex-row sm:items-end sm:justify-between md:mt-24">
         <p>© {new Date().getFullYear()} Janik Honegger</p>
 
-        <nav aria-label="Rechtliches">
-          <Link
-            to="/datenschutz"
-            className="underline-offset-4 transition-opacity duration-300 hover:underline"
-          >
-            Datenschutz
-          </Link>
+        <nav aria-label="Rechtliches" className="flex gap-6">
+          {LEGAL_LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="underline-offset-4 transition-opacity duration-300 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </footer>

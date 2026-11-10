@@ -1,42 +1,11 @@
-import type { ReactNode } from 'react'
-
+import LegalSection from '../components/LegalSection'
+import TextLink from '../components/TextLink'
 import { CONTACT_FORM_ENABLED, EMAIL, PHONE } from '../data/contact'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
 /** Stand der Erklaerung. Bei jeder inhaltlichen Aenderung mitziehen. */
 const LAST_UPDATED = '9. November 2026'
-
-/** Alle Links im Text: unterstrichen, beim Hover leicht abgedunkelt. */
-const LINK_CLASS = 'underline underline-offset-4 transition-opacity duration-300 hover:opacity-60'
-
-type ExternalLinkProps = {
-  href: string
-  children: ReactNode
-}
-
-/** Link nach aussen: neuer Tab, ohne dass die Gegenseite etwas ueber uns erfaehrt. */
-function ExternalLink({ href, children }: ExternalLinkProps) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
-      {children}
-    </a>
-  )
-}
-
-type SectionProps = {
-  title: string
-  children: ReactNode
-}
-
-function Section({ title, children }: SectionProps) {
-  return (
-    <section className="mt-10 md:mt-12">
-      <h2 className="text-base font-medium md:text-lg">{title}</h2>
-      <div className="mt-3 flex flex-col gap-3">{children}</div>
-    </section>
-  )
-}
 
 /**
  * Datenschutzerklaerung. Sie beschreibt, was auf dieser Seite tatsaechlich
@@ -69,22 +38,17 @@ function Privacy() {
           (DSGVO).
         </p>
 
-        <Section title="1. Verantwortlicher">
+        <LegalSection title="1. Verantwortlicher">
           <p>
             Verantwortlich für die Datenbearbeitung auf dieser Webseite ist Janik Honegger. Du
             erreichst mich per E-Mail unter{' '}
-            <a href={EMAIL.href} className={LINK_CLASS}>
-              {EMAIL.label}
-            </a>{' '}
-            oder telefonisch unter{' '}
-            <a href={PHONE.href} className={LINK_CLASS}>
-              {PHONE.label}
-            </a>
+            <TextLink href={EMAIL.href}>{EMAIL.label}</TextLink> oder telefonisch unter{' '}
+            <TextLink href={PHONE.href}>{PHONE.label}</TextLink>
             .
           </p>
-        </Section>
+        </LegalSection>
 
-        <Section title="2. Hosting und Server-Logfiles">
+        <LegalSection title="2. Hosting und Server-Logfiles">
           <p>
             Die Webseite wird bei Vercel Inc. (USA) gehostet. Beim Aufruf übermittelt dein Browser
             technische Daten an den Server, die dieser kurzzeitig verarbeitet, um die Seite
@@ -99,17 +63,17 @@ function Privacy() {
             Anbieter Daten in die USA übermitteln kann, stützt er sich dafür auf geeignete
             Garantien, etwa Standardvertragsklauseln oder das Swiss-US Data Privacy Framework.
           </p>
-        </Section>
+        </LegalSection>
 
-        <Section title="3. Cookies und Tracking">
+        <LegalSection title="3. Cookies und Tracking">
           <p>
             Diese Webseite setzt selbst keine Cookies und verwendet keine Analyse- oder
             Tracking-Dienste. Auch die Schriften werden von der Webseite selbst ausgeliefert und
             nicht bei einem Drittanbieter nachgeladen.
           </p>
-        </Section>
+        </LegalSection>
 
-        <Section title="4. Eingebettete Videos von YouTube">
+        <LegalSection title="4. Eingebettete Videos von YouTube">
           <p>
             Auf den Projektseiten unter «Arbeiten» sind Videos von YouTube eingebettet, einem
             Dienst von Google. Ich verwende dafür den erweiterten Datenschutzmodus
@@ -123,16 +87,16 @@ function Privacy() {
             deinem Konto zugeordnet werden. Zweck der Einbettung ist die Präsentation meiner
             Arbeiten, die rechtliche Grundlage ist mein berechtigtes Interesse daran. Wie Google
             Daten bearbeitet, steht in der{' '}
-            <ExternalLink href="https://policies.google.com/privacy">
+            <TextLink external href="https://policies.google.com/privacy">
               Datenschutzerklärung von Google
-            </ExternalLink>
+            </TextLink>
             . Wenn du die Verbindung zu YouTube vermeiden möchtest, rufst du die einzelnen
             Projektseiten nicht auf.
           </p>
-        </Section>
+        </LegalSection>
 
         {CONTACT_FORM_ENABLED ? (
-          <Section title="5. Kontaktformular und Kontaktaufnahme">
+          <LegalSection title="5. Kontaktformular und Kontaktaufnahme">
             <p>
               Wenn du das Formular auf der Seite «Kontakt» abschickst, bearbeite ich die Angaben,
               die du eingibst: Vorname, Nachname, E-Mail-Adresse und deine Nachricht. Alle Felder
@@ -158,27 +122,27 @@ function Privacy() {
               Schreibst du mir direkt per E-Mail oder rufst du mich an, bearbeite ich die Angaben,
               die du mir dabei mitteilst, auf dieselbe Weise und zu demselben Zweck.
             </p>
-          </Section>
+          </LegalSection>
         ) : (
-          <Section title="5. Kontaktaufnahme">
+          <LegalSection title="5. Kontaktaufnahme">
             <p>
               Wenn du mir schreibst oder mich anrufst, bearbeite ich die Angaben, die du mir
               mitteilst, etwa Name, Kontaktdaten und den Inhalt deiner Nachricht, um deine Anfrage
               zu beantworten. Ich gebe sie nicht an Dritte weiter. Ich lösche sie, sobald die
               Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht entgegensteht.
             </p>
-          </Section>
+          </LegalSection>
         )}
 
-        <Section title="6. Links zu anderen Seiten">
+        <LegalSection title="6. Links zu anderen Seiten">
           <p>
             Diese Webseite verlinkt auf meine Profile bei Instagram und YouTube. Sobald du einem
             Link folgst, gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Auf deren
             Datenbearbeitung habe ich keinen Einfluss.
           </p>
-        </Section>
+        </LegalSection>
 
-        <Section title="7. Deine Rechte">
+        <LegalSection title="7. Deine Rechte">
           <p>
             Du hast das Recht auf Auskunft über die Daten, die ich über dich bearbeite, sowie auf
             Berichtigung, Löschung und Einschränkung der Bearbeitung. Du kannst der Bearbeitung
@@ -189,28 +153,28 @@ function Privacy() {
           <p>
             Du kannst dich ausserdem bei einer Datenschutzbehörde beschweren. In der Schweiz ist das
             der{' '}
-            <ExternalLink href="https://www.edoeb.admin.ch">
+            <TextLink external href="https://www.edoeb.admin.ch">
               Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB)
-            </ExternalLink>
+            </TextLink>
             , in der EU die Aufsichtsbehörde an deinem Wohnort.
           </p>
-        </Section>
+        </LegalSection>
 
-        <Section title="8. Datensicherheit">
+        <LegalSection title="8. Datensicherheit">
           <p>
             Die Webseite wird verschlüsselt über HTTPS übertragen. Ich treffe zumutbare technische
             und organisatorische Massnahmen, um deine Daten zu schützen. Eine vollständige
             Sicherheit lässt sich bei der Übertragung im Internet aber nicht garantieren.
           </p>
-        </Section>
+        </LegalSection>
 
-        <Section title="9. Änderungen">
+        <LegalSection title="9. Änderungen">
           <p>
             Ich kann diese Erklärung anpassen, zum Beispiel wenn sich die Webseite ändert oder neue
             rechtliche Vorgaben gelten. Es gilt die Fassung, die hier zum Zeitpunkt deines Besuchs
             steht.
           </p>
-        </Section>
+        </LegalSection>
       </div>
     </main>
   )

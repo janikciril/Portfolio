@@ -1,11 +1,16 @@
 /**
- * Die Kontaktdaten an einer Stelle. Kontaktseite, Footer und
- * Datenschutzerklaerung ziehen sie von hier, damit eine neue Nummer oder
- * Adresse nur einmal geaendert werden muss.
+ * Die Kontaktdaten an einer Stelle. Kontaktseite, Footer, Datenschutzerklaerung
+ * und Impressum ziehen sie von hier, damit eine neue Nummer oder Adresse nur
+ * einmal geaendert werden muss.
  */
 export const EMAIL = { label: 'info@janikhonegger.ch', href: 'mailto:info@janikhonegger.ch' }
 
 export const PHONE = { label: '[Telefon entfernt]', href: 'tel:[entfernt]' }
+
+export const WEBSITE = { label: 'www.janikhonegger.ch', href: 'https://www.janikhonegger.ch' }
+
+/** Postadresse, eine Zeile pro Eintrag. Nur im Impressum. */
+export const ADDRESS = ['[Strasse entfernt]', '7000 Chur', 'Schweiz']
 
 /**
  * Schalter fuer das Kontaktformular. Das Formular (ContactForm.tsx) und die
