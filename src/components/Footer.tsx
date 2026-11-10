@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 
-import { EMAIL, PHONE } from '../data/contact'
+import { EMAIL, PHONE, PROFILES } from '../data/contact'
 
 /** Die Kontaktdaten stehen als Kapseln unter dem Namen. */
 const CONTACTS = [EMAIL, PHONE]
@@ -38,16 +38,37 @@ function Footer() {
         Janik Honegger
       </p>
 
-      <div className="mt-8 flex flex-wrap gap-3 text-sm md:mt-10">
-        {CONTACTS.map((contact) => (
-          <a
-            key={contact.href}
-            href={contact.href}
-            className="rounded-full border border-footer-ink/60 px-4 py-1.5 transition-colors duration-300 hover:bg-footer-ink hover:text-footer"
-          >
-            {contact.label}
-          </a>
-        ))}
+      {/* Links die Kapseln, rechts die Profile untereinander. Die erste Zeile
+          der Liste sitzt auf der Mitte der Kapseln (pt gleicht den Unterschied
+          zwischen Kapselhoehe und Zeilenhoehe aus). Unter md stehen beide
+          untereinander und linksbuendig. */}
+      <div className="mt-8 flex flex-col gap-10 md:mt-10 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-wrap gap-3 text-sm">
+          {CONTACTS.map((contact) => (
+            <a
+              key={contact.href}
+              href={contact.href}
+              className="rounded-full border border-footer-ink/60 px-4 py-1.5 transition-colors duration-300 hover:bg-footer-ink hover:text-footer"
+            >
+              {contact.label}
+            </a>
+          ))}
+        </div>
+
+        <ul className="flex flex-col gap-1 text-sm md:items-end md:pt-[7px] md:text-right">
+          {PROFILES.map((profile) => (
+            <li key={profile.href}>
+              <a
+                href={profile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 transition-opacity duration-300 hover:underline"
+              >
+                {profile.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-16 flex flex-col gap-3 text-[13px] sm:flex-row sm:items-end sm:justify-between md:mt-24">

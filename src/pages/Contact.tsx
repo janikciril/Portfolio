@@ -1,5 +1,5 @@
 import ContactForm from '../components/ContactForm'
-import { CONTACT_FORM_ENABLED, EMAIL, PHONE } from '../data/contact'
+import { CONTACT_FORM_ENABLED, EMAIL, PHONE, PROFILES } from '../data/contact'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
@@ -11,11 +11,6 @@ import useLightTheme from '../hooks/useLightTheme'
  * man Janik direkt erreicht, darunter, wo es die Arbeiten sonst noch gibt.
  */
 const DIRECT = [EMAIL, PHONE]
-
-const PROFILES = [
-  { label: 'instagram', href: 'https://www.instagram.com/framesbyjanik' },
-  { label: 'youtube', href: 'https://www.youtube.com/@janikh' },
-]
 
 /**
  * Ausrichtung der Kontaktdaten. Ohne Formular stehen sie allein rechts, mit

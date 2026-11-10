@@ -74,7 +74,11 @@ export async function POST(request: Request) {
   const email = field(data, 'email')
   const message = field(data, 'message')
 
+  // Ein angehaktes Kontrollkästchen schickt der Browser als "on".
+  const accepted = field(data, 'privacy') === 'on'
+
   const valid =
+    accepted &&
     firstName !== '' &&
     firstName.length <= MAX_NAME &&
     lastName !== '' &&

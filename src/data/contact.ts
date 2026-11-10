@@ -9,6 +9,13 @@ export const PHONE = { label: '[Telefon entfernt]', href: 'tel:[entfernt]' }
 
 export const WEBSITE = { label: 'www.janikhonegger.ch', href: 'https://www.janikhonegger.ch' }
 
+/** Profile bei anderen Diensten. Kontaktseite und Footer zeigen sie in dieser Reihenfolge. */
+export const PROFILES = [
+  { label: 'instagram', href: 'https://www.instagram.com/framesbyjanik' },
+  { label: 'youtube', href: 'https://www.youtube.com/@janikh' },
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/janik-honegger-ab1941181/' },
+]
+
 /** Postadresse, eine Zeile pro Eintrag. Nur im Impressum. */
 export const ADDRESS = ['[Strasse entfernt]', '7000 Chur', 'Schweiz']
 

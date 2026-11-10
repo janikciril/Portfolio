@@ -27,6 +27,7 @@ const LABEL = 'block text-[13px]'
  */
 function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
+  const [accepted, setAccepted] = useState(false)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -50,6 +51,7 @@ function ContactForm() {
       if (!response.ok) throw new Error(`Status ${response.status}`)
 
       form.reset()
+      setAccepted(false)
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -116,11 +118,33 @@ function ContactForm() {
         </label>
       </div>
 
+      {/* Ohne Haken laesst sich das Formular nicht abschicken: Der Knopf ist
+          gesperrt, das Feld ist required, und api/contact.ts prueft es noch
+          einmal. */}
+      <label className="flex items-start gap-3 text-[13px] leading-relaxed">
+        <input
+          type="checkbox"
+          name="privacy"
+          required
+          checked={accepted}
+          onChange={(event) => setAccepted(event.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
+        />
+        <span>
+          Ich habe die{' '}
+          <Link to="/datenschutz" className="underline underline-offset-4">
+            Datenschutzerklärung
+          </Link>{' '}
+          gelesen und bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage
+          verwendet werden.
+        </span>
+      </label>
+
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
           type="submit"
-          disabled={status === 'sending'}
-          className="group flex items-center gap-4 font-bold disabled:opacity-50"
+          disabled={status === 'sending' || !accepted}
+          className="group flex items-center gap-4 font-bold disabled:cursor-not-allowed disabled:opacity-50"
         >
           Senden
           <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/60 transition-colors duration-300 group-hover:bg-ink group-hover:text-canvas">
@@ -159,14 +183,6 @@ function ContactForm() {
           )}
         </p>
       </div>
-
-      <p className="text-[13px] leading-relaxed text-ink/60">
-        Deine Angaben verwende ich nur, um dir zu antworten. Mehr dazu in der{' '}
-        <Link to="/datenschutz" className="underline underline-offset-4">
-          Datenschutzerklärung
-        </Link>
-        .
-      </p>
     </form>
   )
 }
