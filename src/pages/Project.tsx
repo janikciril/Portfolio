@@ -49,6 +49,24 @@ function Project() {
               </div>
             ))}
           </div>
+        ) : project.images ? (
+          // Grafikprojekt: erst das Still in voller Form (4:3, nicht auf 16:9
+          // beschnitten wie auf der Karte), darunter die einzelnen Bilder.
+          <div className="mt-12 flex flex-col gap-8">
+            <img src={project.still} alt={project.title} className="w-full bg-ink/5" />
+
+            <div className="grid gap-8 sm:grid-cols-3">
+              {project.images.map((src, index) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${project.title} Plakat ${index + 1}`}
+                  loading="lazy"
+                  className="aspect-[2/3] w-full bg-ink/5 object-cover"
+                />
+              ))}
+            </div>
+          </div>
         ) : (
           <div className="relative mt-12 aspect-video overflow-hidden bg-ink/5">
             <img

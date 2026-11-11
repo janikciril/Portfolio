@@ -14,6 +14,9 @@ export type Project = {
   description: string
   // YouTube-IDs ohne URL. Ist die Liste leer, zeigt die Projektseite das Still.
   youtubeIds: string[]
+  // Optional: weitere Bilder (z. B. einzelne Plakate). Die Projektseite zeigt
+  // zuerst das Still, darunter diese Bilder. Nur fuer Projekte ohne Film.
+  images?: string[]
   // Optional: Link zum YouTube-Kanal. Steht unter den Filmen, vor der Zeile.
   channelUrl?: string
   // Text des Kanal-Links. Ohne Angabe steht dort "YouTube-Kanal".
@@ -92,6 +95,23 @@ export const projects: Project[] = [
     youtubeIds: ['8NTOVYhRVQQ'],
     still: '/portfolio/beyond-limits.jpg',
     categories: ['Video'],
+  },
+  {
+    slug: 'greenbite',
+    title: 'Greenbite',
+    context: STUDY_CONTEXT,
+    description:
+      'Plakatkampagne für das fiktive Unternehmen Greenbite,\ndas Essen auf essbarem Geschirr und Besteck verkauft',
+    youtubeIds: [],
+    // Das Mockup ist zugleich Vorschaubild und erstes Bild der Projektseite,
+    // darunter folgen die einzelnen Plakate.
+    images: [
+      '/portfolio/greenbite-plakat-1.jpg',
+      '/portfolio/greenbite-plakat-2.jpg',
+      '/portfolio/greenbite-plakat-3.jpg',
+    ],
+    still: '/portfolio/greenbite.jpg',
+    categories: ['Grafik'],
   },
   {
     slug: 'video-ad',
