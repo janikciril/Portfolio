@@ -19,7 +19,7 @@ npm run preview  # Build lokal ansehen
 | `src/pages/`          | Seiten: Start, Über mich, Arbeiten, Projekt, Kontakt, Datenschutz        |
 | `src/components/`     | Header, Footer, Projektkarte, Filterleiste, Textanimation, Kontaktformular |
 | `src/data/projects.ts` | Alle Projekte (Titel, YouTube-IDs, Beschreibung, Vorschaubild)          |
-| `src/data/contact.ts` | E-Mail, Telefon und der Schalter für das Kontaktformular                |
+| `src/data/contact.ts` | E-Mail, Adresse, Profile und der Schalter für das Kontaktformular       |
 | `public/portfolio/`   | Vorschaubilder der Projekte und das Foto der Über-mich-Seite            |
 | `api/contact.ts`      | Vercel Function für das Kontaktformular (Resend)                        |
 

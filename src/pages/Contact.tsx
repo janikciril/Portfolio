@@ -1,5 +1,5 @@
 import ContactForm from '../components/ContactForm'
-import { CONTACT_FORM_ENABLED, EMAIL, PHONE, PROFILES } from '../data/contact'
+import { CONTACT_FORM_ENABLED, EMAIL, PROFILES } from '../data/contact'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
@@ -10,7 +10,7 @@ import useLightTheme from '../hooks/useLightTheme'
  * Die beiden Gruppen stehen im Layout mit einem Abstand dazwischen: oben, wie
  * man Janik direkt erreicht, darunter, wo es die Arbeiten sonst noch gibt.
  */
-const DIRECT = [EMAIL, PHONE]
+const DIRECT = [EMAIL]
 
 /**
  * Ausrichtung der Kontaktdaten. Ohne Formular stehen sie allein rechts, mit

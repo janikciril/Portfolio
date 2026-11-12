@@ -1,9 +1,9 @@
 import { Link, useLocation } from 'react-router-dom'
 
-import { EMAIL, PHONE, PROFILES } from '../data/contact'
+import { EMAIL, PROFILES } from '../data/contact'
 
 /** Die Kontaktdaten stehen als Kapseln unter dem Namen. */
-const CONTACTS = [EMAIL, PHONE]
+const CONTACTS = [EMAIL]
 
 const LEGAL_LINKS = [
   { label: 'Impressum', to: '/impressum' },

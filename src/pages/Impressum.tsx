@@ -1,6 +1,6 @@
 import LegalSection from '../components/LegalSection'
 import TextLink from '../components/TextLink'
-import { ADDRESS, EMAIL, PHONE, WEBSITE } from '../data/contact'
+import { ADDRESS, EMAIL, WEBSITE } from '../data/contact'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
@@ -31,8 +31,7 @@ function Impressum() {
         <LegalSection title="Kontakt">
           <p>
             E-Mail: <TextLink href={EMAIL.href}>{EMAIL.label}</TextLink>
-            <br />
-            Telefon: <TextLink href={PHONE.href}>{PHONE.label}</TextLink>
+
             <br />
             Website: <TextLink href={WEBSITE.href}>{WEBSITE.label}</TextLink>
           </p>

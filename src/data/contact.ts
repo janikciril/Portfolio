@@ -5,8 +5,6 @@
  */
 export const EMAIL = { label: 'info@janikhonegger.ch', href: 'mailto:info@janikhonegger.ch' }
 
-export const PHONE = { label: '[Telefon entfernt]', href: 'tel:[entfernt]' }
-
 export const WEBSITE = { label: 'www.janikhonegger.ch', href: 'https://www.janikhonegger.ch' }
 
 /** Profile bei anderen Diensten. Kontaktseite und Footer zeigen sie in dieser Reihenfolge. */
@@ -16,8 +14,8 @@ export const PROFILES = [
   { label: 'linkedin', href: 'https://www.linkedin.com/in/janik-honegger-ab1941181/' },
 ]
 
-/** Postadresse, eine Zeile pro Eintrag. Nur im Impressum. */
-export const ADDRESS = ['[Strasse entfernt]', '7000 Chur', 'Schweiz']
+/** Wohnort ohne Strasse, eine Zeile pro Eintrag. Nur im Impressum. */
+export const ADDRESS = ['7000 Chur', 'Schweiz']
 
 /**
  * Schalter fuer das Kontaktformular. Das Formular (ContactForm.tsx) und die

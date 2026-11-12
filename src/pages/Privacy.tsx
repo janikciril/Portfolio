@@ -1,11 +1,11 @@
 import LegalSection from '../components/LegalSection'
 import TextLink from '../components/TextLink'
-import { CONTACT_FORM_ENABLED, EMAIL, PHONE } from '../data/contact'
+import { CONTACT_FORM_ENABLED, EMAIL } from '../data/contact'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
 /** Stand der Erklaerung. Bei jeder inhaltlichen Aenderung mitziehen. */
-const LAST_UPDATED = '9. November 2026'
+const LAST_UPDATED = '12. November 2026'
 
 /**
  * Datenschutzerklaerung. Sie beschreibt, was auf dieser Seite tatsaechlich
@@ -16,10 +16,10 @@ const LAST_UPDATED = '9. November 2026'
  *
  * Abschnitt 5 haengt am Schalter CONTACT_FORM_ENABLED (data/contact.ts): Mit
  * Formular beschreibt er auch Vercel Function und Resend, ohne bleibt es bei
- * der Kontaktaufnahme per E-Mail und Telefon.
+ * der Kontaktaufnahme per E-Mail.
  *
  * Gleiche Raender und Abstaende wie die Projektseiten. Ohne Adresse, wie
- * gewuenscht: Erreichbar ist der Verantwortliche per E-Mail und Telefon.
+ * gewuenscht: Erreichbar ist der Verantwortliche per E-Mail.
  */
 function Privacy() {
   useLightTheme()
@@ -41,9 +41,7 @@ function Privacy() {
         <LegalSection title="1. Verantwortlicher">
           <p>
             Verantwortlich für die Datenbearbeitung auf dieser Webseite ist Janik Honegger. Du
-            erreichst mich per E-Mail unter{' '}
-            <TextLink href={EMAIL.href}>{EMAIL.label}</TextLink> oder telefonisch unter{' '}
-            <TextLink href={PHONE.href}>{PHONE.label}</TextLink>
+            erreichst mich per E-Mail unter <TextLink href={EMAIL.href}>{EMAIL.label}</TextLink>
             .
           </p>
         </LegalSection>
@@ -119,16 +117,15 @@ function Privacy() {
               entgegensteht.
             </p>
             <p>
-              Schreibst du mir direkt per E-Mail oder rufst du mich an, bearbeite ich die Angaben,
-              die du mir dabei mitteilst, auf dieselbe Weise und zu demselben Zweck.
+              Schreibst du mir direkt per E-Mail, bearbeite ich die Angaben, die du mir dabei
+              mitteilst, auf dieselbe Weise und zu demselben Zweck.
             </p>
           </LegalSection>
         ) : (
           <LegalSection title="5. Kontaktaufnahme">
             <p>
-              Wenn du mir schreibst oder mich anrufst, bearbeite ich die Angaben, die du mir
-              mitteilst, etwa Name, Kontaktdaten und den Inhalt deiner Nachricht, um deine Anfrage
-              zu beantworten. Ich gebe sie nicht an Dritte weiter. Ich lösche sie, sobald die
+              Wenn du mir schreibst, bearbeite ich die Angaben, die du mir mitteilst, etwa Name,
+              Kontaktdaten und den Inhalt deiner Nachricht, um deine Anfrage zu beantworten. Ich gebe sie nicht an Dritte weiter. Ich lösche sie, sobald die
               Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht entgegensteht.
             </p>
           </LegalSection>
