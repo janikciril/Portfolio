@@ -114,7 +114,7 @@ ergänzt.
 
 ### 4.4 Schriften
 
-- [Satoshi](https://www.fontshare.com/fonts/satoshi) (Indian Type Foundry, Variable Font, Self-Hosting): Grundschrift. Die Lizenz liegt neben der Datei in `src/assets/fonts/`. Sie erlaubt Self-Hosting, aber keine Weitergabe der Dateien, deshalb bleibt das Repository privat.
+- [Satoshi](https://www.fontshare.com/fonts/satoshi) (Indian Type Foundry): Grundschrift. Sie wird über das Fontshare-CDN geladen (siehe `index.html`). Die Schriftdatei liegt bewusst nicht im Repository, weil die Lizenz keine Weitergabe der Dateien erlaubt.
 - [Baskervville](https://fontsource.org/fonts/baskervville) über `@fontsource`: Schrift der Startseite
 
 ### 4.5 Inhalte und Assets

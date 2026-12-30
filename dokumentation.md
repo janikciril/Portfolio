@@ -55,7 +55,7 @@ ich dafür nicht anpassen.
 - Build-Tool: Vite 8. Entwicklungsserver und Produktions-Build.
 - Styling: Tailwind CSS v4 (`@tailwindcss/vite`). Utility-first-Styling, Design-Tokens über `@theme`.
 - Animation: Motion (`motion/react`). Textanimation, Karten-Einblendung, Menü-Overlay.
-- Schriften: Satoshi (Variable Font, self-hosted) als Grundschrift, Baskervville (`@fontsource`) für die Startseite.
+- Schriften: Satoshi (über das Fontshare-CDN eingebunden) als Grundschrift, Baskervville (`@fontsource`) für die Startseite.
 - Backend: Vercel Function (`api/contact.ts`). Entgegennahme und Prüfung des Kontaktformulars.
 - E-Mail-Dienst: Resend (REST-API). Versand der Formular-Nachrichten.
 - Hosting: Vercel. Deployment, Rewrites für die Single-Page-App, Serverless Functions.
@@ -92,7 +92,6 @@ Portfolio/
 │   ├── main.tsx              # Einstiegspunkt (StrictMode, BrowserRouter)
 │   ├── App.tsx               # Routen, Header, Footer, ScrollToHash
 │   ├── index.css             # Tailwind, @font-face, Design-Tokens, Themes
-│   ├── assets/fonts/         # Satoshi (Variable Font) + Lizenz
 │   ├── components/           # Header, Footer, ProjectCard, PortfolioFilter,
 │   │                         # TextEffect, ContactForm, LegalSection, TextLink
 │   ├── pages/                # Home, About, Work, Project, Contact,
@@ -112,7 +111,7 @@ Portfolio/
 - Markup und Logik: `src/pages/` und `src/components/`. Seiten setzen sich aus wiederverwendbaren Komponenten zusammen.
 - Styles: `src/index.css` und Tailwind-Klassen. Globale Tokens, Schriften und Themes zentral, alles Weitere als Utility-Klassen im Markup.
 - Inhalte: `src/data/`. Projekte und Kontaktdaten als typisierte Datensätze, getrennt von der Darstellung.
-- Assets: `public/portfolio/` und `src/assets/fonts/`. Bilder werden direkt ausgeliefert, Schriften über den Build eingebunden.
+- Assets: `public/portfolio/`. Bilder werden direkt ausgeliefert; die Schrift Satoshi wird in `index.html` von Fontshare geladen.
 - Server: `api/`. Einzige serverseitige Logik des Projekts.
 
 Datenfluss am Beispiel Projekte: `projects.ts` definiert den Typ `Project` und
@@ -178,7 +177,7 @@ Auf Touch-Geräten habe ich den Hover durch ein Tap-to-Peek-Verhalten ersetzt.
 - Redesign der Startseite: Ich habe den Dither Anfang Oktober ausgeblendet und am 09.11. entfernt. An seine Stelle trat die Textanimation `TextEffect` (Wort-für-Wort-Blur-Einblendung).
 - Neue Projekte: Ich habe Katerzmorga, Papa (mit «Coming soon»-Hinweis), Simons Kaffee Rösterei, Video Ads und zuletzt das Grafikprojekt Greenbite (Plakatkampagne mit eigenem Seitenlayout) ergänzt.
 - Über mich: Ich habe die Kompetenzen-Seite zu einer zweisprachigen Über-mich-Seite mit Portrait umgebaut.
-- Schriftwechsel: Ich habe die Grundschrift auf Satoshi gewechselt, als selbst gehostete Variable Font (42 KB für alle Schriftschnitte 300–900).
+- Schriftwechsel: Ich habe die Grundschrift auf Satoshi gewechselt. Zunächst habe ich sie selbst gehostet; vor der Veröffentlichung des Repositorys habe ich auf das Fontshare-CDN umgestellt, weil die Lizenz keine Weitergabe der Schriftdatei erlaubt. Die Datenschutzerklärung nennt Fontshare entsprechend.
 - Footer, Impressum, Datenschutz: Ich habe einen Footer mit eigenem Theme gebaut, die Profile verlinkt und am 12.11. private Angaben (Telefonnummer, Strasse) entfernt.
 
 ### 4.6 Kontaktformular und Feinschliff (07. – 12.11.)

@@ -4,16 +4,9 @@
    Startseite gebraucht, und die steht in regulaerer Staerke (400). */
 @import '@fontsource/baskervville/latin-400.css';
 
-/* Satoshi als Variable Font: eine Datei (42 KB) deckt alle Staerken von 300
-   bis 900 ab, statt fuer jede Staerke eine eigene zu laden. Die Lizenz (ITF
-   Free Font License) erlaubt Self-Hosting und liegt neben der Datei. */
-@font-face {
-  font-family: 'Satoshi';
-  src: url('./assets/fonts/Satoshi-Variable.woff2') format('woff2');
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Satoshi kommt von Fontshare und wird in index.html eingebunden (Staerken
+   300, 400, 500 und 700). Die Schriftdatei liegt bewusst nicht im Repository:
+   Die Lizenz (ITF Free Font License) erlaubt keine Weitergabe der Dateien. */
 
 @theme {
   /* Die zwei Grundfarben der Seite. Als Tokens statt als feste Werte in den

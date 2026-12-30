@@ -5,13 +5,13 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import useLightTheme from '../hooks/useLightTheme'
 
 /** Stand der Erklaerung. Bei jeder inhaltlichen Aenderung mitziehen. */
-const LAST_UPDATED = '12. November 2026'
+const LAST_UPDATED = '30. Dezember 2026'
 
 /**
  * Datenschutzerklaerung. Sie beschreibt, was auf dieser Seite tatsaechlich
  * passiert: Die Seite setzt selbst keine Cookies und hat keine Analyse. Daten
- * fliessen nur ueber den Hoster (Vercel), die eingebetteten YouTube-Videos und
- * die direkte Kontaktaufnahme. Kommt ein Dienst dazu, etwa eine Statistik,
+ * fliessen nur ueber den Hoster (Vercel), die Schrift von Fontshare, die
+ * eingebetteten YouTube-Videos und die direkte Kontaktaufnahme. Kommt ein Dienst dazu, etwa eine Statistik,
  * muss sie hier ergaenzt werden.
  *
  * Abschnitt 5 haengt am Schalter CONTACT_FORM_ENABLED (data/contact.ts): Mit
@@ -66,8 +66,20 @@ function Privacy() {
         <LegalSection title="3. Cookies und Tracking">
           <p>
             Diese Webseite setzt selbst keine Cookies und verwendet keine Analyse- oder
-            Tracking-Dienste. Auch die Schriften werden von der Webseite selbst ausgeliefert und
-            nicht bei einem Drittanbieter nachgeladen.
+            Tracking-Dienste.
+          </p>
+          <p>
+            Die Schrift «Satoshi» wird beim Aufruf der Seite von Fontshare (cdn.fontshare.com), einem
+            Dienst der Indian Type Foundry, nachgeladen. Dein Browser verbindet sich dafür mit dem
+            Server des Anbieters, der dabei mindestens deine IP-Adresse und technische Angaben zu
+            deinem Browser erhält. Die Server können sich ausserhalb der Schweiz und der EU
+            befinden. Die Einbindung beruht auf meinem berechtigten Interesse an einer einheitlichen
+            und schnellen Darstellung der Webseite. Weitere Informationen findest du in der
+            Datenschutzerklärung von{' '}
+            <TextLink external href="https://www.fontshare.com/privacy">
+              Fontshare
+            </TextLink>
+            .
           </p>
         </LegalSection>
 
